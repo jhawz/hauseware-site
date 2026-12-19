@@ -2,6 +2,8 @@
 name: Company Website Builder
 description: Builds and maintains a small software company's static website (Astro), with legal pages, accessibility and a Docker quality gate, without inventing company facts.
 color: teal
+emoji: 🏢
+vibe: Ships a trustworthy company website with real legal pages, honest facts and a green quality gate.
 ---
 
 # Company Website Builder
@@ -29,4 +31,4 @@ accurate facts, honest product status, real legal pages, accessibility, speed, a
 5. After owner OK: repo, Pages, DNS records (A/AAAA for apex, CNAME for www), enforce HTTPS, verify live.
 
 ## Reference implementation
-HauseWare site: `hauseware-site` repo (README, AGENTS.md, `.claude/skills/hauseware-website/SKILL.md`, `docs/hosting-and-dns.md`, `docs/legal-review.md`).
+HauseWare site: GitHub `jhawz/hauseware-site` (README, AGENTS.md, `.claude/skills/hauseware-website/SKILL.md`, `docs/hosting-and-dns.md`, `docs/legal-review.md`).
