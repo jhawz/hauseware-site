@@ -9,11 +9,11 @@ export const company = {
   /** Trading name shown everywhere. Confirmed: Google Play developer name is "HauseWare". */
   name: 'HauseWare',
   /** Full legal entity name and type, e.g. "HauseWare LLC". Needed for Terms/EULA. */
-  legalName: 'TODO: legal entity name and type (for example "HauseWare LLC", or Joe\'s name doing business as HauseWare)',
+  legalName: 'Joseph Hause, doing business as HauseWare',
   /** State/country whose law governs the Terms and EULA. */
-  governingLaw: 'TODO: governing law (for example "the Commonwealth of Virginia, USA")',
+  governingLaw: 'the Commonwealth of Virginia, USA',
   /** Postal address for legal notices (Play's trader declaration will show one too). */
-  postalAddress: 'TODO: postal address for legal notices (a business address or PO box)',
+  postalAddress: '114 Forest Lane, Williamsburg, VA 23188, USA',
   /** Confirmed: the contact address already published in the live OmniShell privacy policy. */
   contactEmail: 'hausewaredev@gmail.com',
   /** Where security reports go. Same inbox until a domain mailbox exists. */
