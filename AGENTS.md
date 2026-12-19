@@ -12,3 +12,5 @@ Read `README.md` first, then `docs/ai-collaboration.md` (current state and hando
 7. **Needs Joe's OK:** creating/renaming the GitHub repo, publishing, DNS changes at Dynu, changing Play's privacy URL.
    Note: every push to `main` publishes to the live site (https://www.hauseware.com), so run `tools/check.ps1` first.
 8. Commits get an `Assistant: Claude` / `Assistant: Codex` trailer.
+
+- **Driving any UI** (web page, Windows app, Android phone or emulator, Wear emulator): load the `ui-operator` skill first (`%USERPROFILE%\.claude\skills\ui-operator\SKILL.md`; source in `C:\Users\jchause\Documents\code\agency-agents\skills\ui-operator`). Claim the device with its `ui_claim.ps1`, never screenshot sensitive screens, and add what you learn to its `LESSONS.md`.
