@@ -1,7 +1,7 @@
 // Lighthouse CI: audits key pages against the built site and fails below the thresholds.
 const { execFileSync } = require('node:child_process');
 const chromePath = process.env.CHROME_PATH || execFileSync('node', ['-e', "import('playwright').then(p=>console.log(p.chromium.executablePath()))"]).toString().trim();
-const pages = ['/', '/products/omnishell/', '/support/', '/legal/privacy/', '/legal/eula/'];
+const pages = ['/', '/products/mobile/', '/products/watch/', '/support/', '/legal/privacy/', '/legal/eula/'];
 module.exports = {
   ci: {
     collect: {

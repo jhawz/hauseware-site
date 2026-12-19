@@ -1,0 +1,8 @@
+---
+import type { ProductStatus } from '../data/company';
+interface Props { status: ProductStatus }
+const { status } = Astro.props;
+---
+{status === 'available'
+  ? <span class="badge available">Available now</span>
+  : <span class="badge soon">Coming soon</span>}

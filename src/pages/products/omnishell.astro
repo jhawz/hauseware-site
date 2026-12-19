@@ -1,45 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { products } from '../../data/company';
-const p = products.omnishell;
+// Old URL (first launch, Dec 19 2026). Sends visitors to the renamed OmniShell Mobile page.
 ---
-<Base title="OmniShell for Android" description="OmniShell is an SSH client, SFTP file manager and server toolkit for Android, with an encrypted vault, key login, jump hosts, port tunnels and readable server stats.">
-  <div class="container">
-    <section class="hero">
-      <p class="eyebrow">OmniShell for Android</p>
-      <h1>SSH client, SFTP and server toolkit</h1>
-      <p class="lead">Connect to your Linux servers, move files, and read what's happening on them without squinting at raw output.</p>
-      <div class="button-row">
-        <a class="button" href={p.playUrl} rel="noopener">Get it on Google Play</a>
-        <a class="button secondary" href="/support/">Get help</a>
-      </div>
-      <p class="meta">{p.availability}</p>
-    </section>
-
-    <h2>What it does</h2>
-    <ul class="feature-list">
-      <li>A full terminal for SSH sessions</li>
-      <li>Password and SSH key login, including "Set up key login for me"</li>
-      <li>An encrypted on-device vault for passwords and keys, unlocked with your PIN or biometrics</li>
-      <li>SFTP file browsing and transfer</li>
-      <li>Jump hosts (bastions) for servers you can't reach directly</li>
-      <li>Port forwarding tunnels</li>
-      <li>Readable stats cards for <code>nvidia-smi</code>, <code>top</code>, <code>ps</code>, <code>free</code>, <code>df</code>, <code>docker stats</code> and more</li>
-      <li>Runbooks: saved, reviewable command sequences</li>
-      <li>Run history you can export without hosts, commands or credentials</li>
-      <li>Import from an SSH config file</li>
-      <li>Encrypted backups protected by your own password</li>
-      <li>Themes, with support for large system font sizes</li>
-    </ul>
-
-    <h2>Privacy</h2>
-    <div class="prose">
-      <p>OmniShell has no HauseWare account, ads or analytics. Your hosts, credentials, commands and output stay on your phone or go only to the servers you connect to. Read the full <a href="/legal/privacy/">Privacy Policy</a>.</p>
-    </div>
-
-    <h2>Requirements</h2>
-    <div class="prose">
-      <p>An Android phone or tablet from Google Play, and an SSH server you're allowed to use. OmniShell connects only to servers you choose.</p>
-    </div>
-  </div>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OmniShell Mobile | HauseWare</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/products/mobile/" />
+    <meta http-equiv="refresh" content="0; url=/products/mobile/" />
+  </head>
+  <body>
+    <p>This page has moved to <a href="/products/mobile/">OmniShell Mobile</a>.</p>
+  </body>
+</html>

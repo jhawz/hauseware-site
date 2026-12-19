@@ -24,11 +24,15 @@ export const company = {
   copyrightStartYear: 2025,
 } as const;
 
+export type ProductStatus = 'available' | 'coming-soon';
+
+/** The OmniShell suite. Names are uniform: "OmniShell <Device>". Each app works on its own; linking them is optional. */
 export const products = {
-  omnishell: {
-    name: 'OmniShell',
+  mobile: {
+    name: 'OmniShell Mobile',
     platform: 'Android',
-    status: 'available' as const,
+    path: '/products/mobile/',
+    status: 'available' as ProductStatus,
     playUrl: 'https://play.google.com/store/apps/details?id=com.hauseware.omnishell',
     packageId: 'com.hauseware.omnishell',
     /** Confirmed 2026-12-15: production release is United States only for now. */
@@ -37,12 +41,16 @@ export const products = {
   desktop: {
     name: 'OmniShell Desktop',
     platform: 'Windows',
-    status: 'in-development' as const,
+    path: '/products/desktop/',
+    status: 'coming-soon' as ProductStatus,
+    availability: 'Coming soon for Windows.',
   },
   watch: {
-    name: 'OmniShell for Wear OS',
+    name: 'OmniShell Watch',
     platform: 'Wear OS',
-    status: 'planned' as const,
+    path: '/products/watch/',
+    status: 'coming-soon' as ProductStatus,
+    availability: 'Coming soon for Wear OS watches.',
   },
 };
 

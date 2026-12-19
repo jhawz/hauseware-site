@@ -1,13 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
+import { watchShots } from '../../data/screenshots';
+const p = products.watch;
 ---
-<Base title="OmniShell for Wear OS" description="OmniShell for Wear OS is a planned watch companion to the OmniShell Android app. It is not yet available.">
-  <div class="container prose">
-    <p class="eyebrow">Planned</p>
-    <h1>{products.watch.name}</h1>
-    <p class="lead">A watch companion to OmniShell for Android.</p>
-    <p>We're planning a Wear OS companion that shows your sessions and server status at a glance. Your phone would keep all keys and passwords; the watch would never store them.</p>
-    <p>It isn't available yet, and plans may change. <a href="/contact/">Contact us</a> if you'd like to hear when it launches.</p>
+<Base title="OmniShell Watch for Wear OS" description="OmniShell Watch puts server status and quick actions on your Wear OS watch. Part of the OmniShell suite. Coming soon.">
+  <div class="container">
+    <section class="hero">
+      <StatusBadge status={p.status} />
+      <h1 style="margin-top:0.75rem">{p.name}</h1>
+      <p class="lead">Your servers at a glance, right on your wrist.</p>
+      <p class="meta">{p.availability} Release timing and features may change.</p>
+    </section>
+    <Gallery shots={watchShots} kind="watch" label="OmniShell Watch screenshots" />
+    <h2>What it does</h2>
+    <ul class="feature-list">
+      <li>Server status at a glance, plus a tile</li>
+      <li>Quick actions and runbooks you've approved</li>
+      <li>Add hosts right from the watch</li>
+      <li>Designed for small round screens</li>
+    </ul>
+    <h2>Part of the suite</h2>
+    <div class="prose">
+      <p>OmniShell Watch is designed to pair with <a href="/products/mobile/">OmniShell Mobile</a> on your phone. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+    </div>
   </div>
 </Base>

@@ -1,59 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Gallery from '../components/Gallery.astro';
 import { company, products } from '../data/company';
+import { mobileShots, desktopShots, watchShots } from '../data/screenshots';
+const { mobile, desktop, watch } = products;
 ---
-<Base title={company.name} description="HauseWare builds OmniShell, a private SSH client, SFTP file manager and server toolkit for Android, with Desktop and Wear OS versions on the way.">
-  <section class="container hero">
-    <p class="eyebrow">Software for people who run servers</p>
-    <h1>Your servers, in your pocket.</h1>
+<Base title={company.name} description="The OmniShell suite from HauseWare: SSH, SFTP and readable server stats on your phone, your PC and your watch. Each app works alone and better together.">
+  <section class="container suite-hero">
+    <p class="eyebrow">The OmniShell suite</p>
+    <h1>Your servers, on every screen you own.</h1>
     <p class="lead">
-      HauseWare makes <strong>OmniShell</strong>, an SSH client, SFTP file manager and server toolkit for Android.
-      Your keys and passwords stay on your device, and we don't run ads or analytics.
+      OmniShell is a family of SSH and server tools for your phone, your PC and your watch.
+      Each app works great on its own, and they're better together. No accounts, no ads, no tracking.
     </p>
     <div class="button-row">
-      <a class="button" href={products.omnishell.playUrl} rel="noopener">Get OmniShell on Google Play</a>
-      <a class="button secondary" href="/products/omnishell/">See what it does</a>
+      <a class="button" href={mobile.playUrl} rel="noopener">Get OmniShell Mobile on Google Play</a>
+      <a class="button secondary" href="#suite">Explore the suite</a>
+    </div>
+    <ul class="device-row" aria-label="Apps in the suite">
+      <li><a href="#mobile">Mobile · Android</a></li>
+      <li><a href="#desktop">Desktop · Windows</a></li>
+      <li><a href="#watch">Watch · Wear OS</a></li>
+    </ul>
+    <div class="hero-shots" aria-hidden="true">
+      {desktopShots[0] && <img class="hero-desktop" src={desktopShots[0].src} alt="" width={desktopShots[0].width} height={desktopShots[0].height} />}
+      <img class="hero-phone" src={mobileShots[0].src} alt="" width={mobileShots[0].width} height={mobileShots[0].height} fetchpriority="high" />
+      <img class="hero-watch" src={watchShots[0].src} alt="" width={watchShots[0].width} height={watchShots[0].height} />
     </div>
   </section>
 
-  <section class="container" aria-labelledby="products-heading">
-    <h2 id="products-heading">Products</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="badge available">Available now</span>
-        <h3>{products.omnishell.name} for Android</h3>
-        <p>Terminal, SSH keys, an encrypted vault, SFTP file transfer, jump hosts, port tunnels and readable server stats.</p>
-        <a class="card-link" href="/products/omnishell/">About OmniShell for Android</a>
+  <div id="suite">
+    <section class="product-band" id="mobile" aria-labelledby="mobile-heading">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <StatusBadge status={mobile.status} />
+            <h2 id="mobile-heading">{mobile.name}</h2>
+            <p class="lead">Your whole server toolkit in your pocket.</p>
+            <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
+            <p class="meta">{mobile.availability} <a href={mobile.path}>Learn more about {mobile.name}</a></p>
+          </div>
+          <ul>
+            <li>A full SSH terminal with Ctrl, Esc and Tab keys</li>
+            <li>SFTP file browsing and transfer</li>
+            <li>GPU, CPU, memory and disk stats as readable cards</li>
+            <li>Jump hosts, port tunnels and reviewable runbooks</li>
+            <li>Passwords and keys in an encrypted on-device vault</li>
+          </ul>
+        </div>
+        <Gallery shots={mobileShots} kind="phone" label={`${mobile.name} screenshots`} limit={4} />
       </div>
-      <div class="card">
-        <span class="badge">In development</span>
-        <h3>{products.desktop.name}</h3>
-        <p>OmniShell for Windows, built to work alongside the Android app.</p>
-        <a class="card-link" href="/products/desktop/">About OmniShell Desktop</a>
-      </div>
-      <div class="card">
-        <span class="badge">Planned</span>
-        <h3>{products.watch.name}</h3>
-        <p>A watch companion for checking sessions and server status at a glance.</p>
-        <a class="card-link" href="/products/watch/">About OmniShell for Wear OS</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="container" aria-labelledby="principles-heading">
-    <h2 id="principles-heading">How we build software</h2>
+    <section class="product-band" id="desktop" aria-labelledby="desktop-heading">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <StatusBadge status={desktop.status} />
+            <h2 id="desktop-heading">{desktop.name}</h2>
+            <p class="lead">The full OmniShell experience on a big screen.</p>
+            <p class="meta">{desktop.availability} <a href={desktop.path}>Learn more about {desktop.name}</a></p>
+          </div>
+          <ul>
+            <li>A fast, full-size terminal for your Windows PC</li>
+            <li>Side-by-side SFTP file transfer</li>
+            <li>A live server monitor</li>
+            <li>The same look and privacy approach as the phone app</li>
+          </ul>
+        </div>
+        <Gallery shots={desktopShots} kind="desktop" label={`${desktop.name} screenshots`} />
+      </div>
+    </section>
+
+    <section class="product-band" id="watch" aria-labelledby="watch-heading">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <StatusBadge status={watch.status} />
+            <h2 id="watch-heading">{watch.name}</h2>
+            <p class="lead">Your servers at a glance, right on your wrist.</p>
+            <p class="meta">{watch.availability} <a href={watch.path}>Learn more about {watch.name}</a></p>
+          </div>
+          <ul>
+            <li>Check server status with a glance or a tile</li>
+            <li>Run quick actions and runbooks you've approved</li>
+            <li>Built for small round screens</li>
+          </ul>
+        </div>
+        <Gallery shots={watchShots} kind="watch" label={`${watch.name} screenshots`} />
+      </div>
+    </section>
+  </div>
+
+  <section class="together container" aria-labelledby="together-heading">
+    <h2 id="together-heading">Great alone. Better together.</h2>
+    <p class="prose">You never need more than one OmniShell app. If you use several, you'll be able to link them, and linking is always optional.</p>
     <div class="grid">
       <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Your hosts everywhere</h3>
+        <p>Move your saved hosts between your phone and your PC without retyping them.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Planned</span>
+        <h3>Your phone on your wrist</h3>
+        <p>See your phone's live sessions and server status on your watch.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Always</span>
         <h3>Private by design</h3>
-        <p>No HauseWare account, no ads and no analytics. Credentials are encrypted on your device and go only to the servers you choose.</p>
-      </div>
-      <div class="card">
-        <h3>Readable, not raw</h3>
-        <p>Command output like <code>nvidia-smi</code>, <code>top</code> and <code>df</code> can be shown as clear cards, so you can read a server's health on a small screen.</p>
-      </div>
-      <div class="card">
-        <h3>Tested before release</h3>
-        <p>Every release goes through automated checks and testing on real devices before it reaches Google Play.</p>
+        <p>No HauseWare account and no cloud copy of your credentials. Linking is being designed to go device to device, not through our servers.</p>
       </div>
     </div>
   </section>

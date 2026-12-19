@@ -1,0 +1,20 @@
+---
+import type { Shot } from '../data/screenshots';
+interface Props { shots: Shot[]; kind: 'phone' | 'watch' | 'desktop'; label: string; limit?: number }
+const { shots, kind, label, limit } = Astro.props;
+const list = limit ? shots.slice(0, limit) : shots;
+---
+{list.length > 0 ? (
+  <ul class={`gallery gallery-${kind}`} aria-label={label}>
+    {list.map((s) => (
+      <li>
+        <figure>
+          <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+          <figcaption>{s.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="gallery-empty">Screenshots coming soon.</p>
+)}

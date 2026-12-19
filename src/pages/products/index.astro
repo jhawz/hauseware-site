@@ -1,30 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
+import { mobileShots, desktopShots, watchShots } from '../../data/screenshots';
+const items = [
+  { p: products.mobile, shot: mobileShots[0], blurb: 'SSH, SFTP and readable server stats on Android.' },
+  { p: products.desktop, shot: desktopShots[0], blurb: 'The full OmniShell experience on Windows.' },
+  { p: products.watch, shot: watchShots[0], blurb: 'Server status and quick actions on Wear OS.' },
+];
 ---
-<Base title="Products" description="HauseWare products: OmniShell for Android, OmniShell Desktop for Windows and OmniShell for Wear OS.">
+<Base title="The OmniShell suite" description="The OmniShell suite from HauseWare: OmniShell Mobile for Android, OmniShell Desktop for Windows and OmniShell Watch for Wear OS.">
   <div class="container">
-    <h1>Products</h1>
-    <p class="lead prose">One toolkit for the servers you look after, on the devices you carry.</p>
+    <h1>The OmniShell suite</h1>
+    <p class="lead prose">Three apps for the servers you look after. Each one works great alone, and they're better together.</p>
     <div class="grid">
-      <div class="card">
-        <span class="badge available">Available now</span>
-        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.omnishell.name} for Android</h2>
-        <p>{products.omnishell.availability}</p>
-        <a class="card-link" href="/products/omnishell/">Learn more</a>
-      </div>
-      <div class="card">
-        <span class="badge">In development</span>
-        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.desktop.name}</h2>
-        <p>For Windows. Not released yet.</p>
-        <a class="card-link" href="/products/desktop/">Learn more</a>
-      </div>
-      <div class="card">
-        <span class="badge">Planned</span>
-        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.watch.name}</h2>
-        <p>A companion for your watch. Not released yet.</p>
-        <a class="card-link" href="/products/watch/">Learn more</a>
-      </div>
+      {items.map(({ p, shot, blurb }) => (
+        <div class="card">
+          <StatusBadge status={p.status} />
+          <h2 style="margin-top:0.75rem;font-size:1.25rem">{p.name}</h2>
+          <p>{p.platform}. {blurb}</p>
+          <p>{p.availability}</p>
+          <a class="card-link" href={p.path}>About {p.name}</a>
+        </div>
+      ))}
     </div>
   </div>
 </Base>

@@ -7,7 +7,7 @@ import { listPages } from './list-pages.mjs';
 const port = 4323;
 const server = await startServer('dist', port);
 const browser = await chromium.launch();
-const pages = listPages().filter((p) => p !== '/404.html');
+const pages = listPages().filter((p) => p !== '/404.html' && p !== '/products/omnishell/');
 const variants = [
   { colorScheme: 'light', viewport: { width: 1280, height: 900 } },
   { colorScheme: 'dark', viewport: { width: 390, height: 844 } },

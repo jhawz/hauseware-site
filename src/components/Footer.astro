@@ -9,9 +9,9 @@ const span = year > company.copyrightStartYear ? `${company.copyrightStartYear}â
       <div>
         <h2>Products</h2>
         <ul>
-          <li><a href="/products/omnishell/">{products.omnishell.name} for Android</a></li>
-          <li><a href="/products/desktop/">{products.desktop.name}</a></li>
-          <li><a href="/products/watch/">{products.watch.name}</a></li>
+          <li><a href={products.mobile.path}>{products.mobile.name}</a></li>
+          <li><a href={products.desktop.path}>{products.desktop.name}</a></li>
+          <li><a href={products.watch.path}>{products.watch.name}</a></li>
         </ul>
       </div>
       <div>

@@ -8,5 +8,5 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://www.hauseware.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/products/omnishell/') })],
 });

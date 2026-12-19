@@ -1,13 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
+import { desktopShots } from '../../data/screenshots';
+const p = products.desktop;
 ---
-<Base title="OmniShell Desktop" description="OmniShell Desktop is HauseWare's SSH and server toolkit for Windows. It is in development and not yet released.">
-  <div class="container prose">
-    <p class="eyebrow">In development</p>
-    <h1>{products.desktop.name}</h1>
-    <p class="lead">OmniShell for Windows, with the same privacy approach as the Android app.</p>
-    <p>OmniShell Desktop is still being built and isn't available yet. We'll announce it here when it's ready. Release timing and features may change.</p>
-    <p>Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+<Base title="OmniShell Desktop for Windows" description="OmniShell Desktop brings the OmniShell SSH terminal, SFTP and server monitor to Windows. Part of the OmniShell suite. Coming soon.">
+  <div class="container">
+    <section class="hero">
+      <StatusBadge status={p.status} />
+      <h1 style="margin-top:0.75rem">{p.name}</h1>
+      <p class="lead">The full OmniShell experience on your Windows PC.</p>
+      <p class="meta">{p.availability} Release timing and features may change.</p>
+    </section>
+    <Gallery shots={desktopShots} kind="desktop" label="OmniShell Desktop screenshots" />
+    <h2>What it does</h2>
+    <ul class="feature-list">
+      <li>A fast, full-size SSH terminal</li>
+      <li>SFTP file transfer</li>
+      <li>A live server monitor</li>
+      <li>Themes that match OmniShell Mobile</li>
+      <li>Credentials kept on your PC, never in our cloud</li>
+    </ul>
+    <h2>Part of the suite</h2>
+    <div class="prose">
+      <p>OmniShell Desktop works on its own. You'll also be able to link it with <a href="/products/mobile/">OmniShell Mobile</a> if you want to. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+    </div>
   </div>
 </Base>
