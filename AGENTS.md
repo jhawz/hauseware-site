@@ -1,6 +1,6 @@
 # Rules for AI assistants (Claude, Codex, others)
 
-Read `README.md` first. Use the skill at `.claude/skills/hauseware-website/SKILL.md` for any change.
+Read `README.md` first, then `docs/ai-collaboration.md` (current state and handoff log). Use the skill at `.claude/skills/hauseware-website/SKILL.md` for any change.
 
 1. **Facts only from Joe.** Company facts live in `src/data/company.ts`. Never invent a legal name, address,
    founder name, price, release date, customer count, certification or testimonial. Unknown = `TODO:` value.
