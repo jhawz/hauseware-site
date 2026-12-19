@@ -32,7 +32,7 @@ Release gate (`tools/check.sh --release` or `npm run check:release`): fails whil
 ## Deploy
 
 `.github/workflows/deploy.yml` runs the same checks in the same container image, then publishes to GitHub Pages.
-It is **manual-only** (`workflow_dispatch`) until GitHub Actions use is confirmed. See `docs/hosting-and-dns.md`.
+Every push to `main` runs it and publishes automatically; it can still be started by hand (`workflow_dispatch`). See `docs/hosting-and-dns.md`.
 
 ## Where things live
 

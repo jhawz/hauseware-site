@@ -1,8 +1,7 @@
 # Check and publish the HauseWare website to GitHub Pages.
 #
-# MANUAL ONLY for now: Joe has to confirm GitHub Actions use (minutes were billing-blocked before;
-# public repositories get free standard-runner minutes). To deploy on every push to main,
-# uncomment the `push:` block below.
+# Runs on every push to main, and can also be started by hand (Actions > Check and deploy website >
+# Run workflow). The Docker check and the release gate must pass before anything is published.
 #
 # Repository settings needed once:
 #   Settings > Pages > Build and deployment > Source: GitHub Actions
@@ -11,8 +10,8 @@ name: Check and deploy website
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read

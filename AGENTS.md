@@ -9,5 +9,6 @@ Read `README.md` first, then `docs/ai-collaboration.md` (current state and hando
 4. **Legal pages stay drafts** (`legalDraft = true`) until Joe says a reviewed version is approved. Any change to app data handling must update `/legal/privacy/`, the in-app privacy text and the Google Sites policy together.
 5. **No tracking.** No analytics, cookies, external fonts, CDNs or embeds without Joe's explicit OK (and a privacy policy update).
 6. **Run the Docker check** (`tools/check.sh` / `tools/check.ps1`) before every commit you hand over; it must pass.
-7. **Needs Joe's OK:** creating/renaming the GitHub repo, enabling the push trigger, publishing, DNS changes at Dynu, changing Play's privacy URL.
+7. **Needs Joe's OK:** creating/renaming the GitHub repo, publishing, DNS changes at Dynu, changing Play's privacy URL.
+   Note: every push to `main` publishes to the live site (https://www.hauseware.com), so run `tools/check.ps1` first.
 8. Commits get an `Assistant: Claude` / `Assistant: Codex` trailer.
