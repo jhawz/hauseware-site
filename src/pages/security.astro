@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
+---
+<Base title="Report a security issue" description="How to report a security vulnerability in HauseWare software responsibly.">
+  <div class="container prose">
+    <h1>Report a security issue</h1>
+    <p class="lead">We take the security of OmniShell seriously and welcome reports from researchers and users.</p>
+    <h2>How to report</h2>
+    <p>Email <a href={`mailto:${company.securityEmail}?subject=Security%20report`}>{company.securityEmail}</a> with "Security report" in the subject. Please include:</p>
+    <ul>
+      <li>The product and version affected</li>
+      <li>Steps to reproduce, and what an attacker could do</li>
+      <li>Any proof-of-concept, with secrets and real hostnames removed</li>
+    </ul>
+    <h2>What we ask</h2>
+    <ul>
+      <li>Give us reasonable time to fix the issue before telling anyone else.</li>
+      <li>Only test against accounts, devices and servers you own or have permission to test.</li>
+      <li>Don't access, change or delete other people's data, and don't degrade anyone's service.</li>
+    </ul>
+    <h2>What we'll do</h2>
+    <ul>
+      <li>Acknowledge your report, normally within five business days.</li>
+      <li>Keep you updated while we investigate and fix it.</li>
+      <li>Credit you in the release notes if you'd like.</li>
+    </ul>
+    <p>We don't currently run a paid bug bounty. Our machine-readable contact file is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+  </div>
+</Base>

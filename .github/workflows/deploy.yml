@@ -1,0 +1,65 @@
+# Check and publish the HauseWare website to GitHub Pages.
+#
+# MANUAL ONLY for now: Joe has to confirm GitHub Actions use (minutes were billing-blocked before;
+# public repositories get free standard-runner minutes). To deploy on every push to main,
+# uncomment the `push:` block below.
+#
+# Repository settings needed once:
+#   Settings > Pages > Build and deployment > Source: GitHub Actions
+#   Settings > Secrets and variables > Actions > Variables: SITE_URL = https://www.<domain>
+name: Check and deploy website
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Docker check (build, HTML, links, accessibility, Lighthouse, release gate)
+    runs-on: ubuntu-latest
+    # Same image as tools/check.sh / tools/check.ps1, so local and hosted results match.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    env:
+      CI: "1"
+      ASTRO_TELEMETRY_DISABLED: "1"
+      SITE_URL: ${{ vars.SITE_URL }}
+      ALLOW_DRAFT_LEGAL: ${{ vars.ALLOW_DRAFT_LEGAL }}
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run check:release
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/lighthouse
+          if-no-files-found: ignore
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

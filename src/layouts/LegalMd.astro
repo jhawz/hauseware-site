@@ -1,0 +1,8 @@
+---
+// Adapter so .mdx legal pages can use `layout:` frontmatter.
+import Legal from './Legal.astro';
+const { frontmatter } = Astro.props;
+---
+<Legal title={frontmatter.title} description={frontmatter.description} updated={frontmatter.updated}>
+  <slot />
+</Legal>

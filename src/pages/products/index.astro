@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { products } from '../../data/company';
+---
+<Base title="Products" description="HauseWare products: OmniShell for Android, OmniShell Desktop for Windows and OmniShell for Wear OS.">
+  <div class="container">
+    <h1>Products</h1>
+    <p class="lead prose">One toolkit for the servers you look after, on the devices you carry.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="badge available">Available now</span>
+        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.omnishell.name} for Android</h2>
+        <p>{products.omnishell.availability}</p>
+        <a class="card-link" href="/products/omnishell/">Learn more</a>
+      </div>
+      <div class="card">
+        <span class="badge">In development</span>
+        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.desktop.name}</h2>
+        <p>For Windows. Not released yet.</p>
+        <a class="card-link" href="/products/desktop/">Learn more</a>
+      </div>
+      <div class="card">
+        <span class="badge">Planned</span>
+        <h2 style="margin-top:0.75rem;font-size:1.25rem">{products.watch.name}</h2>
+        <p>A companion for your watch. Not released yet.</p>
+        <a class="card-link" href="/products/watch/">Learn more</a>
+      </div>
+    </div>
+  </div>
+</Base>

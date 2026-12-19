@@ -1,0 +1,52 @@
+/**
+ * Single source of truth for company facts used across the site and the legal pages.
+ *
+ * RULE: only put facts here that Joe has confirmed. Anything not confirmed stays a
+ * `TODO:` string. `npm run check:release` (and the deploy workflow) refuses to publish
+ * while any `TODO:` value remains, so placeholders can never reach the live site.
+ */
+export const company = {
+  /** Trading name shown everywhere. Confirmed: Google Play developer name is "HauseWare". */
+  name: 'HauseWare',
+  /** Full legal entity name and type, e.g. "HauseWare LLC". Needed for Terms/EULA. */
+  legalName: 'TODO: legal entity name and type (for example "HauseWare LLC", or Joe\'s name doing business as HauseWare)',
+  /** State/country whose law governs the Terms and EULA. */
+  governingLaw: 'TODO: governing law (for example "the Commonwealth of Virginia, USA")',
+  /** Postal address for legal notices (Play's trader declaration will show one too). */
+  postalAddress: 'TODO: postal address for legal notices (a business address or PO box)',
+  /** Confirmed: the contact address already published in the live OmniShell privacy policy. */
+  contactEmail: 'hausewaredev@gmail.com',
+  /** Where security reports go. Same inbox until a domain mailbox exists. */
+  securityEmail: 'hausewaredev@gmail.com',
+  /** Public site origin, no trailing slash. Set once Joe confirms the domain. */
+  siteUrl: process.env.SITE_URL ?? 'https://hauseware.example',
+  /** Year shown in the footer copyright. */
+  copyrightStartYear: 2025,
+} as const;
+
+export const products = {
+  omnishell: {
+    name: 'OmniShell',
+    platform: 'Android',
+    status: 'available' as const,
+    playUrl: 'https://play.google.com/store/apps/details?id=com.hauseware.omnishell',
+    packageId: 'com.hauseware.omnishell',
+    /** Confirmed 2026-12-15: production release is United States only for now. */
+    availability: 'Available on Google Play in the United States.',
+  },
+  desktop: {
+    name: 'OmniShell Desktop',
+    platform: 'Windows',
+    status: 'in-development' as const,
+  },
+  watch: {
+    name: 'OmniShell for Wear OS',
+    platform: 'Wear OS',
+    status: 'planned' as const,
+  },
+};
+
+/** Legal documents are drafts until reviewed. Flip to false only after Joe (and ideally a lawyer) approves. */
+export const legalDraft = true;
+/** Shown on every legal page. Update when a reviewed version is published. */
+export const legalLastUpdated = '2026-12-19';

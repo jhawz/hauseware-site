@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
+---
+<Base title="Accessibility" description="HauseWare's commitment to accessibility in its website and apps, and how to report a barrier.">
+  <div class="container prose">
+    <h1>Accessibility</h1>
+    <p>We want our website and apps to be usable by everyone.</p>
+    <h2>This website</h2>
+    <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Every page is checked with automated accessibility tests before it is published. It works with screen readers, keyboard navigation, zoom, and light and dark modes.</p>
+    <h2>OmniShell</h2>
+    <p>OmniShell is tested at the default font size and at large system font sizes. Tell us if something is hard to read or reach.</p>
+    <h2>Report a barrier</h2>
+    <p>Email <a href={`mailto:${company.contactEmail}?subject=Accessibility`}>{company.contactEmail}</a> with the page or screen, what you were trying to do, and any assistive technology you use.</p>
+  </div>
+</Base>

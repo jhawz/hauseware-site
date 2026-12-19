@@ -1,0 +1,9 @@
+---
+import { legalDraft } from '../data/company';
+---
+{legalDraft && (
+  <div class="draft-banner" role="note">
+    <strong>Draft for review</strong>
+    This document is a draft that has not yet been reviewed by a lawyer. It is not legal advice and may change before it takes effect.
+  </div>
+)}

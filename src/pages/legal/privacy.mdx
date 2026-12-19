@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/LegalMd.astro
+title: Privacy Policy
+description: How HauseWare's website and the OmniShell app handle your information. No ads, no analytics, no HauseWare account.
+---
+import { company } from '../../data/company';
+
+This policy explains how {company.name} ("we", "us") handles information in this website and in our apps, starting with OmniShell for Android.
+
+<p><strong>Note:</strong> until this draft is approved, the official OmniShell privacy policy is the one linked from our Google Play listing at <a href="https://sites.google.com/view/omnishell-privacy">sites.google.com/view/omnishell-privacy</a>. This page covers the same practices and adds the website.</p>
+
+## Summary
+
+- OmniShell has no ads, no analytics and no {company.name} account.
+- Your hosts, credentials, commands and output stay on your device, or go only to the servers and services you choose.
+- We don't sell or share your data, and we don't receive it.
+
+## OmniShell for Android
+
+### Data stored on your device
+
+OmniShell stores your hosts, identities, runbooks and settings on your device. Passwords and private keys are encrypted with a key held in the Android Keystore. Some other information, such as host details and run history metadata, is not all encrypted. Android's automatic cloud backup is turned off for OmniShell.
+
+### Connections and commands
+
+OmniShell connects over SSH only to the servers you choose. Those servers receive what any SSH server receives: your login details, your network address, the commands you run and the files you transfer. Their operators' own policies apply to that data.
+
+When you use "Set up key login for me", OmniShell generates a key pair on your phone. The private key stays on your phone; only the public key is sent to the server you choose.
+
+### Optional connection map
+
+Route probes run only when you ask for them. If you also give separate consent, OmniShell sends the public IP addresses of routers along the route, and the IP address of the SSH server, to the third-party service ipwho.is to show approximate locations. You can use OmniShell without this feature.
+
+### Unlocking and passwords
+
+Android handles your device PIN and biometrics; OmniShell never sees your fingerprint or face data. If you choose, OmniShell remembers sudo passwords in its encrypted vault.
+
+### Backups and exports
+
+Backups you create are encrypted with a password you choose (at least 12 characters). We never receive it and cannot recover a backup if you lose it. Run history exports are plain-text summaries that leave out hosts, commands, output and credentials.
+
+### Purchases
+
+Paid upgrades, when offered, are processed by Google Play. We never receive your card details. Google Play tells us about the purchase (for example, an order number) so the app can unlock what you paid for. Google's privacy policy applies to Google Play payments.
+
+### Device logs
+
+Like any Android app, OmniShell may write technical details to your device's system logs. These stay on your device unless you share them, for example in a bug report.
+
+### Retention and deletion
+
+Run history is kept on your device for up to 90 days. You can delete hosts, keys, history and other data in the app at any time, clear OmniShell's data in Android settings, or uninstall the app to remove everything.
+
+### Security and regulated systems
+
+We work hard to protect your data, but no software is perfectly secure. OmniShell does not hold any government or FIPS certification. If you connect to regulated systems, follow your organization's rules.
+
+## This website
+
+This website does not use cookies, analytics, advertising or tracking scripts, and it does not load fonts or scripts from other companies.
+
+The company that hosts this website may automatically log technical information, such as your IP address, browser type and the pages you request, to keep the site secure and running. We use this information only for that purpose.
+
+## When you contact us
+
+If you email us, we receive your email address and whatever you include in your message. We use it only to reply and to provide support, and we keep it only as long as we need to. Please don't send passwords, private keys or unredacted server output.
+
+## Children
+
+Our apps and website are not directed to children under 13, and we do not knowingly collect personal information from them.
+
+## Your choices and rights
+
+Because our apps keep your data on your device, you control it directly: you can view, change, export or delete it in the app. Depending on where you live, you may have rights to access or delete personal information we hold, such as emails you sent us. To make a request, contact us at <a href={`mailto:${company.contactEmail}?subject=Privacy%20request`}>{company.contactEmail}</a>.
+
+## Changes to this policy
+
+We will post any changes on this page and update the date at the top. If a change is significant, we will also note it in the app's release notes.
+
+## Contact
+
+<a href={`mailto:${company.contactEmail}?subject=Privacy%20question`}>{company.contactEmail}</a>

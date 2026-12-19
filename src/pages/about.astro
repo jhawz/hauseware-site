@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
+---
+<Base title="About" description="HauseWare is an independent software developer making private, practical tools for people who run servers.">
+  <div class="container prose">
+    <h1>About {company.name}</h1>
+    <p class="lead">An independent software developer making practical tools for people who look after servers.</p>
+    <p>We started {company.name} to build the SSH app we wanted to use ourselves: one that respects your privacy, works well on a phone, and makes server output easy to read. Our first product, OmniShell for Android, is on Google Play. OmniShell Desktop for Windows and a Wear OS companion are on the way.</p>
+    <h2>What we believe</h2>
+    <ul>
+      <li><strong>Your data is yours.</strong> No accounts, ads or analytics. Credentials stay encrypted on your device.</li>
+      <li><strong>Clear over clever.</strong> Tools should explain what they're about to do, especially on production servers.</li>
+      <li><strong>Quality before speed.</strong> Releases go through automated checks and real-device testing.</li>
+    </ul>
+    <h2>Get in touch</h2>
+    <p>See our <a href="/contact/">contact page</a>.</p>
+  </div>
+</Base>

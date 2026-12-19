@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
+const hasAddress = !company.postalAddress.startsWith('TODO:');
+---
+<Base title="Contact" description="How to contact HauseWare for support, privacy requests, security reports and business enquiries.">
+  <div class="container prose">
+    <h1>Contact</h1>
+    <table>
+      <caption class="meta" style="text-align:left;caption-side:bottom;padding-top:0.5rem">We aim to reply within two business days.</caption>
+      <thead><tr><th scope="col">For</th><th scope="col">Contact</th></tr></thead>
+      <tbody>
+        <tr><td>Product support</td><td><a href={`mailto:${company.contactEmail}?subject=Support`}>{company.contactEmail}</a></td></tr>
+        <tr><td>Privacy requests</td><td><a href={`mailto:${company.contactEmail}?subject=Privacy%20request`}>{company.contactEmail}</a></td></tr>
+        <tr><td>Security reports</td><td><a href="/security/">How to report a security issue</a></td></tr>
+        <tr><td>Business and press</td><td><a href={`mailto:${company.contactEmail}?subject=Business%20enquiry`}>{company.contactEmail}</a></td></tr>
+      </tbody>
+    </table>
+    {hasAddress && (<>
+      <h2>Postal address</h2>
+      <p>{company.legalName}<br />{company.postalAddress}</p>
+    </>)}
+    <p>Please don't send passwords, private keys, or unredacted server output by email.</p>
+  </div>
+</Base>

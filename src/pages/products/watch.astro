@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { products } from '../../data/company';
+---
+<Base title="OmniShell for Wear OS" description="OmniShell for Wear OS is a planned watch companion to the OmniShell Android app. It is not yet available.">
+  <div class="container prose">
+    <p class="eyebrow">Planned</p>
+    <h1>{products.watch.name}</h1>
+    <p class="lead">A watch companion to OmniShell for Android.</p>
+    <p>We're planning a Wear OS companion that shows your sessions and server status at a glance. Your phone would keep all keys and passwords; the watch would never store them.</p>
+    <p>It isn't available yet, and plans may change. <a href="/contact/">Contact us</a> if you'd like to hear when it launches.</p>
+  </div>
+</Base>

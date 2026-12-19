@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, products } from '../data/company';
+---
+<Base title={company.name} description="HauseWare builds OmniShell, a private SSH client, SFTP file manager and server toolkit for Android, with Desktop and Wear OS versions on the way.">
+  <section class="container hero">
+    <p class="eyebrow">Software for people who run servers</p>
+    <h1>Your servers, in your pocket.</h1>
+    <p class="lead">
+      HauseWare makes <strong>OmniShell</strong>, an SSH client, SFTP file manager and server toolkit for Android.
+      Your keys and passwords stay on your device, and we don't run ads or analytics.
+    </p>
+    <div class="button-row">
+      <a class="button" href={products.omnishell.playUrl} rel="noopener">Get OmniShell on Google Play</a>
+      <a class="button secondary" href="/products/omnishell/">See what it does</a>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="products-heading">
+    <h2 id="products-heading">Products</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge available">Available now</span>
+        <h3>{products.omnishell.name} for Android</h3>
+        <p>Terminal, SSH keys, an encrypted vault, SFTP file transfer, jump hosts, port tunnels and readable server stats.</p>
+        <a class="card-link" href="/products/omnishell/">About OmniShell for Android</a>
+      </div>
+      <div class="card">
+        <span class="badge">In development</span>
+        <h3>{products.desktop.name}</h3>
+        <p>OmniShell for Windows, built to work alongside the Android app.</p>
+        <a class="card-link" href="/products/desktop/">About OmniShell Desktop</a>
+      </div>
+      <div class="card">
+        <span class="badge">Planned</span>
+        <h3>{products.watch.name}</h3>
+        <p>A watch companion for checking sessions and server status at a glance.</p>
+        <a class="card-link" href="/products/watch/">About OmniShell for Wear OS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="principles-heading">
+    <h2 id="principles-heading">How we build software</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Private by design</h3>
+        <p>No HauseWare account, no ads and no analytics. Credentials are encrypted on your device and go only to the servers you choose.</p>
+      </div>
+      <div class="card">
+        <h3>Readable, not raw</h3>
+        <p>Command output like <code>nvidia-smi</code>, <code>top</code> and <code>df</code> can be shown as clear cards, so you can read a server's health on a small screen.</p>
+      </div>
+      <div class="card">
+        <h3>Tested before release</h3>
+        <p>Every release goes through automated checks and testing on real devices before it reaches Google Play.</p>
+      </div>
+    </div>
+  </section>
+</Base>

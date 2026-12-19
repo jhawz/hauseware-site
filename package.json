@@ -1,0 +1,36 @@
+{
+  "name": "hauseware-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HauseWare company website (hauseware products, support and legal pages).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:astro": "astro check",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:links": "node scripts/check-links.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:lighthouse": "lhci autorun --config=lighthouserc.cjs",
+    "check:release": "node scripts/release-gate.mjs",
+    "check": "npm run check:astro && npm run build && npm run check:html && npm run check:links && npm run check:a11y && npm run check:lighthouse"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "html-validate": "^11.29.0",
+    "linkinator": "^8.1.0",
+    "playwright": "1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,13 @@
+# Rules for AI assistants (Claude, Codex, others)
+
+Read `README.md` first. Use the skill at `.claude/skills/hauseware-website/SKILL.md` for any change.
+
+1. **Facts only from Joe.** Company facts live in `src/data/company.ts`. Never invent a legal name, address,
+   founder name, price, release date, customer count, certification or testimonial. Unknown = `TODO:` value.
+2. **Don't impersonate.** No other company's logos or trade dress. Third-party trademarks only to describe compatibility, with the attribution line in the footer.
+3. **Products' status is honest.** OmniShell for Android: available (US only as of 2026-12-19). Desktop: in development. Wear OS: planned. Pro: not on sale yet. Update `company.ts` when this changes, never page by page.
+4. **Legal pages stay drafts** (`legalDraft = true`) until Joe says a reviewed version is approved. Any change to app data handling must update `/legal/privacy/`, the in-app privacy text and the Google Sites policy together.
+5. **No tracking.** No analytics, cookies, external fonts, CDNs or embeds without Joe's explicit OK (and a privacy policy update).
+6. **Run the Docker check** (`tools/check.sh` / `tools/check.ps1`) before every commit you hand over; it must pass.
+7. **Needs Joe's OK:** creating/renaming the GitHub repo, enabling the push trigger, publishing, DNS changes at Dynu, changing Play's privacy URL.
+8. Commits get an `Assistant: Claude` / `Assistant: Codex` trailer.

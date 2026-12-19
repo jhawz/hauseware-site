@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+---
+<Base title="Legal" description="HauseWare legal documents: Privacy Policy, Terms of Use, End User License Agreement and Refund Policy.">
+  <div class="container prose">
+    <h1>Legal</h1>
+    <DraftBanner />
+    <ul>
+      <li><a href="/legal/privacy/">Privacy Policy</a>: what data our website and apps handle, and your choices.</li>
+      <li><a href="/legal/terms/">Terms of Use</a>: the rules for using this website.</li>
+      <li><a href="/legal/eula/">End User License Agreement</a>: your licence to use HauseWare apps.</li>
+      <li><a href="/legal/refunds/">Refund Policy</a>: how refunds work for purchases.</li>
+    </ul>
+    <p>Related: <a href="/security/">security reporting</a> and <a href="/accessibility/">accessibility</a>.</p>
+  </div>
+</Base>

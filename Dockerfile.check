@@ -1,0 +1,13 @@
+# Local quality gate for the HauseWare website. Same image runs on Joe's PC (Docker Desktop) and in GitHub Actions.
+# The Playwright image ships Node, Chromium and every system library Chromium needs; the tag must match
+# the "playwright" version pinned in package.json.
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
+
+WORKDIR /site
+ENV CI=1 ASTRO_TELEMETRY_DISABLED=1 NPM_CONFIG_UPDATE_NOTIFIER=false
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+
+# Build, type check, HTML validation, link check, axe accessibility (light/dark, phone/desktop), Lighthouse thresholds.
+CMD ["sh", "-c", "npm run check && if [ \"$RELEASE\" = 1 ]; then npm run check:release; fi"]

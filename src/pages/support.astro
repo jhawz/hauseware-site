@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, products } from '../data/company';
+---
+<Base title="Support" description="Get help with OmniShell: common questions, how to contact HauseWare support, and what to include in a report.">
+  <div class="container prose">
+    <h1>Support</h1>
+    <p class="lead">Help with OmniShell for Android.</p>
+
+    <h2>Contact support</h2>
+    <p>Email <a href={`mailto:${company.contactEmail}?subject=OmniShell%20support`}>{company.contactEmail}</a>. Tell us your phone model, Android version, and the OmniShell version (in Settings, About).</p>
+    <p><strong>Never send passwords, private keys, or unredacted server output.</strong> We will never ask for them.</p>
+
+    <h2>Common questions</h2>
+    <h3>Where is OmniShell available?</h3>
+    <p>{products.omnishell.availability}</p>
+
+    <h3>Do I need a HauseWare account?</h3>
+    <p>No. OmniShell has no accounts. Everything is stored on your device.</p>
+
+    <h3>I forgot my backup password. Can you recover my backup?</h3>
+    <p>No. Backups are encrypted with your password and we never receive it, so nobody, including us, can open a backup without it.</p>
+
+    <h3>Can OmniShell connect to servers on my home or office network?</h3>
+    <p>Yes. On newer Android versions, Android asks you to allow access to devices on your local network the first time. If you denied it, allow it again in your phone's settings for OmniShell.</p>
+
+    <h3>How do I get a refund?</h3>
+    <p>See our <a href="/legal/refunds/">Refund Policy</a>.</p>
+
+    <h3>I found a security problem.</h3>
+    <p>Please follow our <a href="/security/">security reporting guidelines</a> instead of posting it publicly.</p>
+  </div>
+</Base>

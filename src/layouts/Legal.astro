@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import DraftBanner from '../components/DraftBanner.astro';
+import { legalLastUpdated } from '../data/company';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Optional per-document date; defaults to the shared legal date. */
+  updated?: string;
+}
+const { title, description, updated = legalLastUpdated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article class="container prose">
+    <p class="eyebrow"><a href="/legal/">Legal</a></p>
+    <h1>{title}</h1>
+    <p class="meta">Last updated: <time datetime={updated}>{new Date(updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>
+    <DraftBanner />
+    <slot />
+  </article>
+</Base>
