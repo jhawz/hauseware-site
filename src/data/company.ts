@@ -18,8 +18,8 @@ export const company = {
   contactEmail: 'hausewaredev@gmail.com',
   /** Where security reports go. Same inbox until a domain mailbox exists. */
   securityEmail: 'hausewaredev@gmail.com',
-  /** Public site origin, no trailing slash. Set once Joe confirms the domain. */
-  siteUrl: process.env.SITE_URL ?? 'https://hauseware.example',
+  /** Public site origin, no trailing slash. `||`: an empty SITE_URL counts as unset. */
+  siteUrl: process.env.SITE_URL || 'https://www.hauseware.com',
   /** Year shown in the footer copyright. */
   copyrightStartYear: 2025,
 } as const;
