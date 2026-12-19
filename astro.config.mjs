@@ -4,7 +4,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://hauseware.example',
+  // `||`, not `??`: tools/check.ps1 and the deploy workflow pass SITE_URL even when it is unset, as an empty string.
+  site: process.env.SITE_URL || 'https://hauseware.example',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [mdx(), sitemap()],
