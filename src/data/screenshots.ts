@@ -22,5 +22,9 @@ export const watchShots: Shot[] = [
   { src: '/images/watch/add-host.webp', width: 360, height: 360, caption: 'Add a host', alt: 'OmniShell Watch add host form with name, address and port fields.' },
 ];
 
-/** Filled in when the Desktop screenshots arrive. An empty list shows a "screenshots soon" note. */
-export const desktopShots: Shot[] = [];
+/** Demo hosts only (demo@127.0.0.1). An empty list shows a "screenshots soon" note. */
+export const desktopShots: Shot[] = [
+  { src: '/images/desktop/terminal.webp', width: 1600, height: 920, caption: 'Terminal with live stats', alt: 'OmniShell Desktop terminal session with hosts and local shells on the left, and live latency, load and RAM along the bottom.' },
+  { src: '/images/desktop/sftp.webp', width: 1600, height: 920, caption: 'Files beside the shell', alt: 'OmniShell Desktop with an SFTP file browser beside the terminal, following the terminal\'s working folder.' },
+  { src: '/images/desktop/monitor.webp', width: 1600, height: 920, caption: 'Fleet Monitor', alt: 'OmniShell Desktop Fleet Monitor showing health, CPU, memory, disk, network and latency for two machines.' },
+];

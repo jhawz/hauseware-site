@@ -131,7 +131,11 @@ th { font-weight: 700; }
 .hero-shots img { border-radius: 18px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.25); height: auto; }
 .hero-shots .hero-phone { width: min(34vw, 220px); }
 .hero-shots .hero-watch { width: min(24vw, 150px); border-radius: 50%; }
-.hero-shots .hero-desktop { width: min(48vw, 420px); border-radius: 10px; }
+/* With a Desktop shot: PC window in the back, phone and watch overlapping its corners. */
+.hero-shots.has-desktop { position: relative; display: block; max-width: 760px; margin-inline: auto; padding: 0 14% 7% 0; }
+.has-desktop .hero-desktop { display: block; width: 100%; border-radius: 10px; }
+.has-desktop .hero-phone { position: absolute; right: 0; bottom: 0; width: 23%; }
+.has-desktop .hero-watch { position: absolute; left: 3%; bottom: 0; width: 16%; }
 
 .product-band { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .product-band:nth-of-type(even) { background: var(--bg-soft); }

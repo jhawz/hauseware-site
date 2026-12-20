@@ -23,7 +23,7 @@ const { mobile, desktop, watch } = products;
       <li><a href="#desktop">Desktop · Windows</a></li>
       <li><a href="#watch">Watch · Wear OS</a></li>
     </ul>
-    <div class="hero-shots" aria-hidden="true">
+    <div class:list={["hero-shots", { "has-desktop": desktopShots.length > 0 }]} aria-hidden="true">
       {desktopShots[0] && <img class="hero-desktop" src={desktopShots[0].src} alt="" width={desktopShots[0].width} height={desktopShots[0].height} />}
       <img class="hero-phone" src={mobileShots[0].src} alt="" width={mobileShots[0].width} height={mobileShots[0].height} fetchpriority="high" />
       <img class="hero-watch" src={watchShots[0].src} alt="" width={watchShots[0].width} height={watchShots[0].height} />
@@ -65,7 +65,7 @@ const { mobile, desktop, watch } = products;
           <ul>
             <li>A fast, full-size terminal for your Windows PC</li>
             <li>Side-by-side SFTP file transfer</li>
-            <li>A live server monitor</li>
+            <li>Fleet Monitor: health, CPU, memory, disk and latency for every machine</li>
             <li>The same look and privacy approach as the phone app</li>
           </ul>
         </div>
