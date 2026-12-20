@@ -48,10 +48,10 @@ internal notes.
 
 ### 2026-12-19, Claude (edge-case checks)
 - Joe asked for a maintained edge-case suite across the OmniShell repos, website included ("Ok to everything you ask for in relation to this whole project").
-- Branch `claude/edge-case-suite` (worktree `..\hauseware-site-edge-cases`), rebased on `origin/main` cd32f91 (the redesign). Not pushed: a push to main deploys.
+- Branch `claude/edge-case-suite` (worktree `..\hauseware-site-edge-cases`), rebased on `origin/main` ae2adba (link-preview thumbnails). Merged into `main` and pushed on 2026-12-20 (this deploys the site), under Joe's "Ok to everything" and after the Docker check below.
 - New `scripts/check-edge-cases.mjs` (`npm run check:edge`, in the Docker check after axe): both colour schemes at 390px and 1280px, 200% and 400% zoom, 200% text, no JavaScript; fails on sideways scroll, clipped text, missing files or images, other-site requests, dead #anchors, legal draft notice, 404 status, broken redirect stubs. Catalog `docs/edge-cases.md` (EC-WEB-001..016).
 - Found and fixed: the Contact table scrolled sideways at 400% zoom (long email could not wrap); table cells now use `overflow-wrap: anywhere`.
-- Verified: Docker check (image tag `hauseware-site-check-edge`, so the main tag is untouched) EXIT 0 on the rebased branch: links 28/0 broken, axe 15 pages x 2 modes 0 problems, edge cases 16 pages x 8 views + 1 redirect 0 problems, Lighthouse assertions passed.
+- Verified: Docker check (image tag `hauseware-site-check-edge`, so the main tag is untouched) EXIT 0 on ae2adba + this branch: links 32 checked, 0 broken; axe 15 pages x 2 modes, 0 problems; edge cases 16 pages x 8 views + 1 redirect, 0 problems; html-validate 0 errors; Lighthouse all results processed.
 
 Newest first.
 
