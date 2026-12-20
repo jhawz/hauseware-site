@@ -37,16 +37,16 @@ const { mobile, desktop, watch } = products;
           <div>
             <StatusBadge status={mobile.status} />
             <h2 id="mobile-heading">{mobile.name}</h2>
-            <p class="lead">Your whole server toolkit in your pocket.</p>
+            <p class="lead">A real SSH client for Android, with the server tools built in.</p>
             <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
             <p class="meta">{mobile.availability} <a href={mobile.path}>Learn more about {mobile.name}</a></p>
           </div>
           <ul>
-            <li>A full SSH terminal with Ctrl, Esc and Tab keys</li>
-            <li>SFTP file browsing and transfer</li>
-            <li>GPU, CPU, memory and disk stats as readable cards</li>
-            <li>Jump hosts, port tunnels and reviewable runbooks</li>
-            <li>Passwords and keys in an encrypted on-device vault</li>
+            <li>Terminal with a Ctrl, Esc, Tab and arrow key bar, sessions that keep running in the background</li>
+            <li><code>nvidia-smi</code>, <code>top</code>, <code>df</code>, <code>docker stats</code> and more as readable cards</li>
+            <li>Jump hosts, OpenSSH config import and one-tap "Set up key login for me"</li>
+            <li>SFTP files, local and remote port forwarding, Inspect-Act-Verify runbooks</li>
+            <li>A vault that unlocks with your fingerprint; no account, ads or analytics</li>
           </ul>
         </div>
         <Gallery shots={mobileShots} kind="phone" label={`${mobile.name} screenshots`} limit={4} />
@@ -59,14 +59,14 @@ const { mobile, desktop, watch } = products;
           <div>
             <StatusBadge status={desktop.status} />
             <h2 id="desktop-heading">{desktop.name}</h2>
-            <p class="lead">The full OmniShell experience on a big screen.</p>
+            <p class="lead">SSH terminals beside your local shells, sized for your PC.</p>
             <p class="meta">{desktop.availability} <a href={desktop.path}>Learn more about {desktop.name}</a></p>
           </div>
           <ul>
-            <li>A fast, full-size terminal for your Windows PC</li>
-            <li>Side-by-side SFTP file transfer</li>
-            <li>Fleet Monitor: health, CPU, memory, disk and latency for every machine</li>
-            <li>The same look and privacy approach as the phone app</li>
+            <li>SSH next to PowerShell, CMD and WSL, in tabs, splits or a grid</li>
+            <li>An SFTP browser that follows the terminal's folder</li>
+            <li>Fleet Monitor: health, CPU, memory, GPU, disk and latency for every machine</li>
+            <li>Mobile's quick actions, login identities, look and encrypted backups</li>
           </ul>
         </div>
         <Gallery shots={desktopShots} kind="desktop" label={`${desktop.name} screenshots`} />
@@ -79,13 +79,14 @@ const { mobile, desktop, watch } = products;
           <div>
             <StatusBadge status={watch.status} />
             <h2 id="watch-heading">{watch.name}</h2>
-            <p class="lead">Your servers at a glance, right on your wrist.</p>
+            <p class="lead">Check your servers from your wrist. No phone needed.</p>
             <p class="meta">{watch.availability} <a href={watch.path}>Learn more about {watch.name}</a></p>
           </div>
           <ul>
-            <li>Check server status with a glance or a tile</li>
-            <li>Run quick actions and runbooks you've approved</li>
-            <li>Built for small round screens</li>
+            <li>Its own encrypted hosts and SSH key, over Wi-Fi or LTE</li>
+            <li>CPU, memory, disk and uptime per host, plus a tile and complications</li>
+            <li>Checks every new host key, just like the phone</li>
+            <li>Import your hosts from your phone or PC</li>
           </ul>
         </div>
         <Gallery shots={watchShots} kind="watch" label={`${watch.name} screenshots`} />
@@ -95,22 +96,22 @@ const { mobile, desktop, watch } = products;
 
   <section class="together container" aria-labelledby="together-heading">
     <h2 id="together-heading">Great alone. Better together.</h2>
-    <p class="prose">You never need more than one OmniShell app. If you use several, you'll be able to link them, and linking is always optional.</p>
+    <p class="prose">You never need more than one OmniShell app. If you use several, you can link them, and linking is always optional. It goes device to device, never through a HauseWare server.</p>
     <div class="grid">
       <div class="card">
-        <span class="tag">Planned</span>
-        <h3>Your hosts everywhere</h3>
-        <p>Move your saved hosts between your phone and your PC without retyping them.</p>
+        <span class="tag">Coming in Mobile 1.1</span>
+        <h3>Move your setup</h3>
+        <p>Send your hosts, logins and tunnels to another device as an encrypted file, or over Wi-Fi by scanning a code on your PC. Both screens show the same 4-digit code first.</p>
       </div>
       <div class="card">
-        <span class="tag">Planned</span>
-        <h3>Your phone on your wrist</h3>
-        <p>See your phone's live sessions and server status on your watch.</p>
+        <span class="tag">Built, not released yet</span>
+        <h3>Keep them in sync</h3>
+        <p>Pair your phone with your PC or watch once, and your hosts stay up to date on the same network. Off until you turn it on.</p>
       </div>
       <div class="card">
         <span class="tag">Always</span>
         <h3>Private by design</h3>
-        <p>No HauseWare account and no cloud copy of your credentials. Linking is being designed to go device to device, not through our servers.</p>
+        <p>No HauseWare account and no cloud copy of your credentials. Passwords and keys move only when you tick the box.</p>
       </div>
     </div>
   </section>

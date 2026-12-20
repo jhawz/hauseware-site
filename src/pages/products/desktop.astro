@@ -1,31 +1,73 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
+import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
-import { desktopShots } from '../../data/screenshots';
+import { shots } from '../../data/screenshots';
 const p = products.desktop;
+const s = shots.desktop;
 ---
-<Base title="OmniShell Desktop for Windows" description="OmniShell Desktop brings the OmniShell SSH terminal, SFTP and server monitor to Windows. Part of the OmniShell suite. Coming soon.">
+<Base title="OmniShell Desktop for Windows" description="OmniShell Desktop for Windows: tabbed and split SSH terminals beside local shells, SFTP that follows your terminal, a live Fleet Monitor, tunnels, keys and backups. Coming soon.">
   <div class="container">
-    <section class="hero">
+    <section class="product-hero">
       <StatusBadge status={p.status} />
-      <h1 style="margin-top:0.75rem">{p.name}</h1>
-      <p class="lead">The full OmniShell experience on your Windows PC.</p>
-      <p class="meta">{p.availability} Release timing and features may change.</p>
+      <h1>The OmniShell toolkit, sized for your PC.</h1>
+      <p class="lead">SSH terminals beside your local shells, files that follow the terminal, and a live view of every machine you manage. Same look, vault rules and host format as OmniShell Mobile.</p>
+      <ul class="facts" aria-label="At a glance">
+        <li>Windows</li>
+        <li>Coming soon</li>
+        <li>No account, no ads, no analytics</li>
+        <li>Works on its own, no phone needed</li>
+      </ul>
     </section>
-    <Gallery shots={desktopShots} kind="desktop" label="OmniShell Desktop screenshots" />
-    <h2>What it does</h2>
-    <ul class="feature-list">
-      <li>A fast, full-size SSH terminal</li>
-      <li>SFTP file transfer</li>
-      <li>Fleet Monitor: health, CPU, memory, disk and latency for every machine</li>
-      <li>Themes that match OmniShell Mobile</li>
-      <li>Credentials kept on your PC, never in our cloud</li>
-    </ul>
-    <h2>Part of the suite</h2>
-    <div class="prose">
-      <p>OmniShell Desktop works on its own. You'll also be able to link it with <a href="/products/mobile/">OmniShell Mobile</a> if you want to. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+
+    <div class="feature-rows">
+      <FeatureRow shot={s.terminal} kind="desktop" eyebrow="Terminals" title="SSH and local shells, side by side">
+        <p>Open SSH sessions next to PowerShell, CMD and WSL. OmniShell lists your WSL distros and serial COM ports for you.</p>
+        <ul>
+          <li>Tabs, two-way split and grid layouts</li>
+          <li>Broadcast a command to several panes, and record a session as a .cast file</li>
+          <li>Live latency, load, RAM and disk for the session along the bottom</li>
+          <li>Snippets, macros and a command palette (Ctrl+K)</li>
+        </ul>
+      </FeatureRow>
+
+      <FeatureRow shot={s.sftp} kind="desktop" eyebrow="Files" title="Files that follow your terminal">
+        <p>The SFTP browser sits beside the shell and changes folder when you <code>cd</code> in the terminal.</p>
+        <ul>
+          <li>Upload files or whole folders, download, edit, rename and delete</li>
+          <li>Runs over the same connection, jump hosts included</li>
+        </ul>
+      </FeatureRow>
+
+      <FeatureRow shot={s.monitor} kind="desktop" eyebrow="Fleet Monitor" title="Every machine at a glance">
+        <p>Health, CPU, memory, GPU, disk, network and latency for all your hosts on one screen, refreshed every few seconds.</p>
+        <ul>
+          <li>Filter by group or health, and switch to cards</li>
+          <li>Inspect a machine or open an SSH session from its row</li>
+          <li>Export the table as CSV</li>
+        </ul>
+      </FeatureRow>
     </div>
+
+    <section class="page-section" aria-labelledby="all-heading">
+      <h2 id="all-heading">Everything in OmniShell Desktop</h2>
+      <div class="spec-grid">
+        <div class="card"><h3>Connect</h3><ul><li>Jump hosts, several hops deep</li><li>Local, remote and SOCKS tunnels, with a browser launcher for SOCKS</li><li>Multi-factor prompts, SSH agent and certificates</li><li>X11 apps through WSLg</li></ul></div>
+        <div class="card"><h3>Keys and logins</h3><ul><li>Ed25519 keys and "Set up key login for me"</li><li>Login identities shared by many hosts</li><li>Secrets in Windows Credential Manager and an encrypted key store</li><li>Saved sudo passwords with a one-click Fill sudo password button</li></ul></div>
+        <div class="card"><h3>Act safely</h3><ul><li>The same 16 quick actions as OmniShell Mobile, plus your own</li><li>See the host and exact command before anything runs, then Verify</li><li>Launchers and workspaces for the setups you open every day</li><li>An audit log of what ran (never output or passwords)</li></ul></div>
+        <div class="card"><h3>Move and back up</h3><ul><li>One encrypted backup of hosts, keys, tunnels, snippets and settings</li><li>Move to or from OmniShell Mobile with a file, or over Wi-Fi with a QR code and a 4-digit check</li><li>Passwords and keys travel only if you tick the box</li></ul></div>
+        <div class="card"><h3>Looks like OmniShell</h3><ul><li>Graphite, Mobile's default look, with the same accent colours and soft glow</li><li>A dozen more original themes</li><li>The same menu names and settings as on the phone</li></ul></div>
+        <div class="card"><h3>For managed PCs</h3><ul><li>Admin policies can turn off saved passwords, key import or new items</li><li>Per-user data, with no HauseWare server involved</li></ul></div>
+      </div>
+      <p class="note">OmniShell Desktop hasn't been released yet, so features and timing may change.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="suite-heading">
+      <h2 id="suite-heading">Part of the suite</h2>
+      <div class="prose">
+        <p>OmniShell Desktop works on its own. If you also use <a href="/products/mobile/">OmniShell Mobile</a>, you'll be able to move your hosts between them with a file or over Wi-Fi, and keeping them in sync automatically is being built. Want to know when Desktop ships? <a href="/contact/">Contact us</a>.</p>
+      </div>
+    </section>
   </div>
 </Base>

@@ -1,0 +1,16 @@
+---
+// One feature with the screenshot that shows it. Rows alternate sides on wide screens.
+import type { Shot } from '../data/screenshots';
+interface Props { shot: Shot; kind: 'phone' | 'watch' | 'desktop'; title: string; eyebrow?: string; id?: string }
+const { shot, kind, title, eyebrow, id } = Astro.props;
+---
+<section class={`feature-row feature-${kind}`} id={id}>
+  <figure class="feature-shot">
+    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+  </figure>
+  <div class="feature-copy">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+    <slot />
+  </div>
+</section>

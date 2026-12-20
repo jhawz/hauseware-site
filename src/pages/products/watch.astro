@@ -1,30 +1,69 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
+import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
-import { watchShots } from '../../data/screenshots';
+import { shots } from '../../data/screenshots';
 const p = products.watch;
+const s = shots.watch;
 ---
-<Base title="OmniShell Watch for Wear OS" description="OmniShell Watch puts server status and quick actions on your Wear OS watch. Part of the OmniShell suite. Coming soon.">
+<Base title="OmniShell Watch for Wear OS" description="OmniShell Watch is a standalone SSH status app for Wear OS: its own encrypted hosts and key, live server stats, a tile and complications, over Wi-Fi or LTE. Coming soon.">
   <div class="container">
-    <section class="hero">
+    <section class="product-hero">
       <StatusBadge status={p.status} />
-      <h1 style="margin-top:0.75rem">{p.name}</h1>
-      <p class="lead">Your servers at a glance, right on your wrist.</p>
-      <p class="meta">{p.availability} Release timing and features may change.</p>
+      <h1>Check your servers from your wrist. No phone needed.</h1>
+      <p class="lead">OmniShell Watch keeps its own encrypted hosts, passwords and SSH key, and connects straight from the watch over Wi-Fi or LTE. Your phone is optional.</p>
+      <ul class="facts" aria-label="At a glance">
+        <li>Wear OS 3 and newer</li>
+        <li>Coming soon</li>
+        <li>Tested on a Galaxy Watch Ultra</li>
+        <li>No account, no ads, no analytics</li>
+      </ul>
     </section>
-    <Gallery shots={watchShots} kind="watch" label="OmniShell Watch screenshots" />
-    <h2>What it does</h2>
-    <ul class="feature-list">
-      <li>Server status at a glance, plus a tile</li>
-      <li>Quick actions and runbooks you've approved</li>
-      <li>Add hosts right from the watch</li>
-      <li>Designed for small round screens</li>
-    </ul>
-    <h2>Part of the suite</h2>
-    <div class="prose">
-      <p>OmniShell Watch is designed to pair with <a href="/products/mobile/">OmniShell Mobile</a> on your phone. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+
+    <div class="feature-rows">
+      <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="Server health at a glance">
+        <p>Open a host to see CPU, memory and disk use, CPU cores and uptime, and GPU use on GPU servers. Tap Refresh for a new reading.</p>
+        <ul>
+          <li>Reading stats only runs a read-only command</li>
+          <li>The "OmniShell hosts" tile shows your hosts' latest stats</li>
+          <li>Sessions and GPU complications for your watch face</li>
+        </ul>
+      </FeatureRow>
+
+      <FeatureRow shot={s.trustKey} kind="watch" eyebrow="Security" title="The same rules as on your phone">
+        <p>A new server shows its SHA256 fingerprint for you to check before the watch trusts it, and a changed host key blocks the connection.</p>
+        <ul>
+          <li>Passwords and keys are saved only when the watch has a screen lock</li>
+          <li>Encrypted with an Android Keystore key on the watch</li>
+          <li>The watch makes its own Ed25519 key, and can set up key login for you</li>
+        </ul>
+      </FeatureRow>
+
+      <FeatureRow shot={s.import} kind="watch" eyebrow="Your hosts" title="Bring your hosts along">
+        <p>Add a host on the watch, or import an encrypted OmniShell pack from your phone or PC. You see what it will add before anything changes.</p>
+        <ul>
+          <li>One jump host per server for machines behind a bastion</li>
+          <li>Export your watch setup back to the phone; the watch's private key never leaves it</li>
+        </ul>
+      </FeatureRow>
     </div>
+
+    <section class="page-section" aria-labelledby="together-heading">
+      <h2 id="together-heading">Better with your phone</h2>
+      <div class="next-list">
+        <div class="card">
+          <span class="tag">Built, not released yet</span>
+          <h3>Sync with your phone</h3>
+          <p>Turn on "Sync with phone automatically" (off by default) and OmniShell Mobile keeps the watch's hosts up to date. You pair once with a 6-digit code. Passwords and keys stay off unless you choose to sync them.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Planned</span>
+          <h3>Quick actions from the watch</h3>
+          <p>Run the reviewed quick actions you've set up on your phone, with a confirm on the watch.</p>
+        </div>
+      </div>
+      <p class="note">OmniShell Watch hasn't been released yet, so features and timing may change. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+    </section>
   </div>
 </Base>

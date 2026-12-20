@@ -163,3 +163,33 @@ th { font-weight: 700; }
 .together { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .together .grid { margin-top: 1.5rem; }
 .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-muted); }
+
+/* ---------- Product pages ---------- */
+.product-hero { padding-block: 3rem 1rem; }
+.product-hero h1 { margin: 0.6rem 0 0.75rem; max-width: 22ch; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0; margin: 1.5rem 0 0; }
+.facts li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); font-size: 0.92rem; }
+.feature-row { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.feature-row:first-of-type { border-top: 0; }
+@media (min-width: 52rem) {
+  .feature-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .feature-row:nth-of-type(even) .feature-shot { order: 2; }
+  .feature-desktop { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .feature-desktop:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+}
+.feature-shot { margin: 0; display: flex; justify-content: center; }
+.feature-shot img { height: auto; box-shadow: 0 12px 40px rgb(0 0 0 / 0.22); }
+.feature-phone .feature-shot img { width: min(100%, 290px); border-radius: 18px; }
+.feature-watch .feature-shot img { width: min(100%, 260px); border-radius: 50%; border: 10px solid #1d232b; box-sizing: content-box; }
+.feature-desktop .feature-shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.feature-copy h2 { margin: 0.3rem 0 0.75rem; font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); }
+.feature-copy p { color: var(--fg-muted); max-width: 60ch; }
+.feature-copy ul { padding-left: 1.2rem; margin: 0.75rem 0 0; }
+.feature-copy li { margin-block: 0.35rem; }
+.spec-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1.25rem; }
+.spec-grid .card h3 { margin-top: 0; font-size: 1.05rem; }
+.spec-grid .card ul { padding-left: 1.1rem; margin: 0.5rem 0 0; }
+.spec-grid .card li { margin-block: 0.3rem; font-size: 0.96rem; }
+.page-section { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.next-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); margin-top: 1rem; }
+.note { font-size: 0.92rem; color: var(--fg-muted); }
