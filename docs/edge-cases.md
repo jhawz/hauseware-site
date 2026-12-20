@@ -28,3 +28,4 @@ Status: `auto: <script>` checked by the Docker check; `manual: <how>`; `OPEN` kn
 | EC-WEB-013 | Product status on the site matches the apps (Android available US only, Desktop and Watch not yet) | Release 1.0 | manual: compare `src/data/company.ts` with the Android resume handoff before a release |
 | EC-WEB-014 | Reduced motion and forced colours (Windows High Contrast) | Hunt | GAP |
 | EC-WEB-015 | Very long words or product names in headings at 320px | Hunt | auto (zoom 400% view catches sideways scroll); GAP for a dedicated fixture |
+| EC-WEB-016 | An old URL kept as a redirect stub (`/products/omnishell/` after the rename to Mobile) points at a page that exists and shows a visible link. Found when the first check crashed on the redesign's stub | Hunt, 2026-12-19 | auto: check-edge-cases.mjs |

@@ -1,6 +1,7 @@
 // Edge-case checks for every built page (docs/edge-cases.md, EC-WEB-*). Complements check-a11y.mjs (axe rules)
 // and check-links.mjs (links between pages): this one looks at what a visitor actually gets on screen.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 import { listPages } from './list-pages.mjs';
@@ -9,7 +10,12 @@ const port = 4324;
 const origin = `http://127.0.0.1:${port}`;
 const server = await startServer('dist', port);
 const browser = await chromium.launch();
-const pages = listPages();
+// EC-WEB-016: old URLs kept as redirect stubs (meta refresh). They are checked once, below, not as pages.
+const htmlFile = (path) => join('dist', path.endsWith('/') ? `${path}index.html` : path);
+const redirectOf = (path) => readFileSync(htmlFile(path), 'utf8').match(/<meta[^>]+http-equiv=["']refresh["'][^>]*url=([^"'>\s]+)/i)?.[1] ?? null;
+const allPages = listPages();
+const redirects = allPages.filter((p) => redirectOf(p)).map((p) => ({ path: p, target: redirectOf(p) }));
+const pages = allPages.filter((p) => !redirectOf(p));
 const legalDraft = /legalDraft\s*=\s*true/.test(readFileSync('src/data/company.ts', 'utf8'));
 
 // EC-WEB-001/002/003: both colour schemes at phone and desktop width, 200% page zoom (a 1280px window shows
@@ -97,6 +103,13 @@ for (const v of variants) {
   await context.close();
 }
 
+// EC-WEB-016: each redirect stub points at a page that exists, and shows a link for anyone it does not move.
+for (const { path, target } of redirects) {
+  const response = await fetch(new URL(target, `${origin}${path}`));
+  if (response.status !== 200) fail(`redirect ${path}`, `points at ${target}, which answers ${response.status}`);
+  if (!readFileSync(htmlFile(path), 'utf8').includes(`href="${target}"`)) fail(`redirect ${path}`, `has no visible link to ${target}`);
+}
+
 // EC-WEB-008: a mistyped address gets the site's 404 page with a 404 status and a way back home.
 {
   const page = await browser.newPage();
@@ -108,5 +121,5 @@ for (const v of variants) {
 
 await browser.close();
 server.close();
-console.log(`Edge cases: ${pages.length} pages x ${variants.length} views, ${failures} problem(s)`);
+console.log(`Edge cases: ${pages.length} pages x ${variants.length} views, ${redirects.length} redirect(s), ${failures} problem(s)`);
 process.exit(failures ? 1 : 0);
