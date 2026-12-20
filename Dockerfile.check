@@ -9,5 +9,6 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 
-# Build, type check, HTML validation, link check, axe accessibility (light/dark, phone/desktop), Lighthouse thresholds.
+# Build, type check, HTML validation, link check, axe accessibility (light/dark, phone/desktop), edge cases
+# (docs/edge-cases.md: both schemes at 390px and 1280px, 200%/400% zoom, missing images, anchors, draft notices), Lighthouse thresholds.
 CMD ["sh", "-c", "npm run check && if [ \"$RELEASE\" = 1 ]; then npm run check:release; fi"]

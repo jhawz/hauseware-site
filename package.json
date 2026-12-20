@@ -15,9 +15,10 @@
     "check:html": "html-validate \"dist/**/*.html\"",
     "check:links": "node scripts/check-links.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:edge": "node scripts/check-edge-cases.mjs",
     "check:lighthouse": "lhci autorun --config=lighthouserc.cjs",
     "check:release": "node scripts/release-gate.mjs",
-    "check": "npm run check:astro && npm run build && npm run check:html && npm run check:links && npm run check:a11y && npm run check:lighthouse",
+    "check": "npm run check:astro && npm run build && npm run check:html && npm run check:links && npm run check:a11y && npm run check:edge && npm run check:lighthouse",
     "social-card": "node scripts/make-social-card.mjs"
   },
   "dependencies": {

@@ -14,3 +14,5 @@ Read `README.md` first, then `docs/ai-collaboration.md` (current state and hando
 8. Commits get an `Assistant: Claude` / `Assistant: Codex` trailer.
 
 - **Driving any UI** (web page, Windows app, Android phone or emulator, Wear emulator): load the `ui-operator` skill first (`%USERPROFILE%\.claude\skills\ui-operator\SKILL.md`; source in `%USERPROFILE%\Documents\code\agency-agents\skills\ui-operator`). Claim the device with its `ui_claim.ps1`, never screenshot sensitive screens, and add what you learn to its `LESSONS.md`.
+9. **Edge cases.** The Docker check includes `npm run check:edge` (`docs/edge-cases.md`, `EC-WEB-*`). A site bug found gets a
+   row there and a check in `scripts/check-edge-cases.mjs` in the same change. Skill `omnishell-edge-cases`, agent `edge-case-hunter`.
