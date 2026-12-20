@@ -18,6 +18,8 @@ Economical and correct: change the smallest thing, keep facts in one place, prov
 - Styling: extend `src/styles/global.css` tokens; keep contrast AA in both light and dark (`prefers-color-scheme`).
 - No external scripts/fonts/embeds/analytics (privacy promise on the site).
 - Headings in order (one h1), every link with discernible text, images with alt.
+- Screenshots: add to `src/data/screenshots.ts` (WebP under `public/images/`), demo data only or hosts/IPs/usernames blurred.
+- Link previews: `Base.astro` emits Open Graph + `summary_large_image` tags with an absolute https image. Pass `image` to use a page-specific 1200x630 card. After changing screenshots or the tagline, run `npm run social-card` (in the check image) to re-render `public/og/hauseware-suite.jpg` from `scripts/social/card.html`. The release gate fails any page without preview tags.
 
 ## 3. Check (must pass before handing over)
 - Fast loop: `npm run build && npm run check:html && npm run check:links`.
