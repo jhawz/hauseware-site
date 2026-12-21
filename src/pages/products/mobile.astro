@@ -3,133 +3,106 @@ import Base from '../../layouts/Base.astro';
 import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import AllFeatures from '../../components/AllFeatures.astro';
-import { products } from '../../data/company';
+import { company, products } from '../../data/company';
 import { shots } from '../../data/screenshots';
 import { features } from '../../data/features';
 const p = products.mobile;
 const s = shots.mobile;
+// Voice rules: project files marketing/omnishell-voice-rules.md. Only what is on Google Play today
+// goes above "What's next".
 ---
-<Base title="OmniShell Mobile for Android" description="OmniShell Mobile is an SSH client for Android with a real terminal, SFTP files, port forwarding, jump hosts, readable server and GPU stats, and reviewable runbooks.">
+<Base title="OmniShell Mobile for Android" description="OmniShell Mobile is an SSH client for Android. Readable cards for nvidia-smi, top and df, jump hosts, SFTP, tunnels, one-tap key login and runbooks. Free, no ads, no account.">
   <div class="container">
     <section class="product-hero">
       <StatusBadge status={p.status} />
-      <h1>A real SSH client for your phone, with the server tools built in.</h1>
-      <p class="lead">Terminal, SFTP files, tunnels, jump hosts and readable server stats in one Android app. Check a server, fix it and confirm the fix from your pocket.</p>
+      <h1>The SSH client that reads <code>top</code> for you.</h1>
+      <p class="lead">A full SSH terminal with SFTP, tunnels and jump hosts. Command output from <code>nvidia-smi</code>, <code>top</code>, <code>df</code> and friends comes back as cards you can read on a phone.</p>
       <div class="button-row">
         <a class="button" href={p.playUrl} rel="noopener">Get it on Google Play</a>
         <a class="button secondary" href="#all-features">See all features</a>
-        <a class="button secondary" href="/support/">Get help</a>
       </div>
       <ul class="facts" aria-label="At a glance">
         <li>Free on Google Play (US)</li>
         <li>Android 8.0 and newer</li>
-        <li>No account, no ads, no analytics</li>
         <li>Phones and tablets</li>
+        <li>No ads, no account</li>
       </ul>
     </section>
 
     <div class="feature-rows">
-      <FeatureRow shot={s.terminal} kind="phone" eyebrow="Terminal" title="A terminal that works on a phone">
-        <p>A full SSH terminal with UTF-8 text and a key bar for the keys a phone keyboard hides.</p>
-        <ul>
-          <li>Ctrl, Esc, Tab and arrow keys one tap away</li>
-          <li>Sign in with a password or an SSH private key</li>
-          <li>Sessions and tunnels keep running in the background</li>
-          <li>Basic mode for a focused terminal, Advanced mode for the whole toolkit</li>
-        </ul>
+      <FeatureRow shot={s.gpu} kind="phone" eyebrow="GPU servers" title="Every GPU on the box, on your phone.">
+        <p>One card per GPU from <code>nvidia-smi</code>: utilization, VRAM, temperature and power, plus the processes using them. Built for the 8-GPU training box you check from the couch.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.gpu} kind="phone" eyebrow="Server stats" title="See what your server is doing">
-        <p>Command output turned into cards you can read on a small screen, with the raw output one tap away.</p>
-        <ul>
-          <li>One-tap overview: CPU, memory, disk, uptime and top processes</li>
-          <li>Readable cards for <code>top</code>, <code>ps</code>, <code>free</code>, <code>df</code>, <code>uptime</code>, <code>vmstat</code>, <code>sensors</code>, <code>lscpu</code> and <code>docker stats</code></li>
-          <li>GPU servers: <code>nvidia-smi</code> as per-GPU cards with utilization, VRAM, temperature and power, plus the top GPU processes</li>
-        </ul>
+      <FeatureRow shot={s.overview} kind="phone" eyebrow="Overview" title="CPU, memory and disk in one tap.">
+        <p>Overview shows load, memory, disk, uptime and the busiest processes. The same cards work for <code>ps</code>, <code>vmstat</code>, <code>sensors</code>, <code>lscpu</code> and <code>docker stats</code>. A disk at 90% or more gets a warning bar.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.hosts} kind="phone" eyebrow="Hosts" title="Reach servers behind a bastion">
-        <p>Connect directly or through one or more jump hosts. Each hop has its own login and its own host-key check.</p>
-        <ul>
-          <li>Import hosts and jump routes from your OpenSSH config file</li>
-          <li>Save a login identity once and reuse it on many hosts</li>
-          <li>Groups and a filter for long host lists</li>
-          <li>Works on your home or office network too</li>
-        </ul>
+      <FeatureRow shot={s.terminal} kind="phone" eyebrow="Terminal" title="The Ctrl key your phone forgot.">
+        <p>Ctrl, Esc, Tab and the arrows sit above the keyboard. Pinch to resize the text, long-press to copy, and attach to a tmux session that's already running. Sessions stay up when you switch apps.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.keySetup} kind="phone" eyebrow="Keys" title="Key login, set up for you">
-        <p>If you can sign in with a password, OmniShell can switch you to key login. It creates an Ed25519 key on your phone, installs it on the server and switches the host over, in one tap.</p>
-        <ul>
-          <li>Unknown server fingerprints are shown for you to check</li>
-          <li>A changed host key blocks the connection</li>
-        </ul>
+      <FeatureRow shot={s.hosts} kind="phone" eyebrow="Jump hosts" title="Reach the box behind the bastion.">
+        <p>Up to four hops, each with its own login and fingerprint check. Import your <code>~/.ssh/config</code> and the jump routes come with it. Save a login once and reuse it on every host that shares it.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.files} kind="phone" eyebrow="Files" title="An SFTP file manager">
-        <p>Browse the server's files over the same connection, and view, edit, download, rename and delete them or create folders.</p>
+      <FeatureRow shot={s.keySetup} kind="phone" eyebrow="Key login" title="Type the password once.">
+        <p>"Set up key login for me" makes an Ed25519 key on the phone, adds it to <code>authorized_keys</code>, tests it and switches the host to key login.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.tunnels} kind="phone" eyebrow="Tunnels" title="Open a private dashboard from your phone">
-        <p>Local and remote port forwarding over SSH. Reach a web dashboard, database or admin page on a private network without exposing it to the internet.</p>
+      <FeatureRow shot={s.files} kind="phone" eyebrow="Files" title="Fix the config file over SFTP.">
+        <p>Browse the server over the same connection. Open a text file, edit it and save it back, or download, rename, delete and make folders.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.runbook} kind="phone" eyebrow="Runbooks" title="Check, act, verify">
-        <p>Turn routine fixes into runbooks with Inspect, Act and Verify steps. You see the target server and every command before anything changes.</p>
-        <ul>
-          <li>Custom quick actions with your own label, icon and optional sudo</li>
-          <li>A searchable history of past runs (command output isn't stored)</li>
-          <li>Unsaved drafts survive a vault lock, a rotation or Android closing the app</li>
-        </ul>
+      <FeatureRow shot={s.tunnels} kind="phone" eyebrow="Tunnels" title="Open 8080 on the phone, reach 80 on the server.">
+        <p>Local and remote port forwarding. The Grafana or router page on a private network opens in your phone's browser, and nothing gets exposed to the internet.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.runbook} kind="phone" eyebrow="Runbooks" title="Check disk. Clear logs. Confirm it worked.">
+        <p>Inspect steps look, Act steps change things, Verify steps check the result. You review the server and every command before anything runs. Start from the nginx or systemd template, and search past runs later.</p>
       </FeatureRow>
     </div>
 
-    <AllFeatures list={features.mobile} app="OmniShell Mobile" />
-
-    <section class="page-section" aria-labelledby="security-heading">
-      <h2 id="security-heading">Security you can check</h2>
-      <div class="spec-grid">
-        <div class="card"><h3>A local vault</h3><ul><li>Unlocks with your fingerprint, face, PIN, pattern or password</li><li>Saved passwords and keys are encrypted with an Android Keystore key</li></ul></div>
-        <div class="card"><h3>No cloud, no account</h3><ul><li>No HauseWare account, ads or analytics</li><li>Your hosts and keys stay on your phone and go only to the servers you connect to</li></ul></div>
-        <div class="card"><h3>Your backups</h3><ul><li>Encrypted backup and restore</li><li>Protected by a password of at least 12 characters that only you know</li></ul></div>
-      </div>
-      <p class="note">Read the full <a href="/legal/privacy/">Privacy Policy</a>.</p>
+    <section class="page-section prose" aria-labelledby="security-heading">
+      <h2 id="security-heading">Where your passwords live.</h2>
+      <p>On the phone, in a vault encrypted with an Android Keystore key. It opens with your fingerprint, face or PIN and locks when you leave the app. There's no HauseWare account and no cloud copy.</p>
+      <p>A server you haven't seen before shows its SHA-256 fingerprint first. If a known server's key changes, OmniShell stops the connection. Backups are encrypted with a password of 12 or more characters. The <a href="/legal/privacy/">privacy policy</a> has the details.</p>
     </section>
 
+    <AllFeatures list={features.mobile} app="OmniShell Mobile" />
+
     <section class="page-section" aria-labelledby="next-heading">
-      <h2 id="next-heading">What's next</h2>
+      <h2 id="next-heading">What's next.</h2>
       <div class="next-list">
         <div class="card">
-          <span class="tag">Next update, in final testing</span>
+          <span class="tag">In review at Google Play</span>
           <h3>OmniShell Mobile 1.1</h3>
           <ul>
-            <li>Fill a sudo password prompt with one tap from the saved login</li>
-            <li>Move your setup to another device as an encrypted file, or over Wi-Fi to OmniShell Desktop</li>
-            <li>Folder links open as folders, and big folders load faster</li>
-            <li>Backups include your tunnels</li>
-            <li>Better compatibility with Ed25519 servers on Android 16 and older</li>
+            <li>Fixes connecting to Ed25519 servers on Android 16 and older</li>
+            <li>A "Fill sudo password" button when sudo asks</li>
+            <li>Move your setup to another phone or PC</li>
+            <li>Faster folders full of symlinks</li>
           </ul>
         </div>
         <div class="card">
           <span class="tag">Being built</span>
-          <h3>Later updates</h3>
+          <h3>After that</h3>
           <ul>
-            <li>Import PuTTY keys and known_hosts files</li>
-            <li>Home screen widget and shortcuts</li>
-            <li>Stay connected, with automatic reconnect</li>
-            <li>Upload files from your phone</li>
-            <li>Sync with OmniShell Desktop and OmniShell Watch</li>
+            <li>PuTTY .ppk and known_hosts import</li>
+            <li>Keep-alive and auto-reconnect</li>
+            <li>File upload</li>
+            <li>A home screen widget</li>
           </ul>
         </div>
       </div>
-      <p class="note">Plans can change. Everything on this page above "What's next" is in the current version on Google Play.</p>
     </section>
 
-    <section class="page-section" aria-labelledby="req-heading">
-      <h2 id="req-heading">Requirements</h2>
-      <div class="prose">
-        <p>An Android phone or tablet running Android 8.0 or newer, and an SSH server you're allowed to use: Linux, BSD or macOS machines, a Raspberry Pi, a VPS or cloud instance, Docker hosts or GPU servers. Stats cards depend on the commands installed on the server.</p>
-        <p>OmniShell Mobile is part of the OmniShell suite, with <a href="/products/desktop/">OmniShell Desktop</a> and <a href="/products/watch/">OmniShell Watch</a> coming soon.</p>
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Free. No ads. No account.</h2>
+      <p>Made by one developer at {company.name}. Works with any server you can reach over SSH, from a Raspberry Pi to a GPU cluster.</p>
+      <div class="button-row">
+        <a class="button" href={p.playUrl} rel="noopener">Get it on Google Play</a>
+        <a class="button secondary" href="/support/">Get help</a>
       </div>
     </section>
   </div>

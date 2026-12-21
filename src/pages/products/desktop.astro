@@ -3,65 +3,55 @@ import Base from '../../layouts/Base.astro';
 import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import AllFeatures from '../../components/AllFeatures.astro';
-import { products } from '../../data/company';
+import { company, products } from '../../data/company';
 import { shots } from '../../data/screenshots';
 import { features } from '../../data/features';
 const p = products.desktop;
 const s = shots.desktop;
+// Voice rules: project files marketing/omnishell-voice-rules.md. Desktop isn't released: say "coming", never "available".
 ---
-<Base title="OmniShell Desktop for Windows" description="OmniShell Desktop for Windows: tabbed and split SSH terminals beside local shells, SFTP that follows your terminal, a live Fleet Monitor, tunnels, keys and backups. Coming soon.">
+<Base title="OmniShell Desktop for Windows" description="OmniShell Desktop for Windows, coming soon: SSH tabs next to PowerShell and WSL, an SFTP pane that follows your cd, and a Fleet Monitor with every host's CPU, GPU and disk.">
   <div class="container">
     <section class="product-hero">
       <StatusBadge status={p.status} />
-      <h1>The OmniShell toolkit, sized for your PC.</h1>
-      <p class="lead">SSH terminals beside your local shells, files that follow the terminal, and a live view of every machine you manage. Same look, vault rules and host format as OmniShell Mobile.</p>
-      <ul class="facts" aria-label="At a glance">
-        <li>Windows</li>
-        <li>Coming soon</li>
-        <li>No account, no ads, no analytics</li>
-        <li>Works on its own, no phone needed</li>
-      </ul>
+      <h1>SSH and PowerShell in the same window.</h1>
+      <p class="lead">OmniShell Desktop puts your SSH hosts next to PowerShell, CMD and WSL, with a file pane and a live view of every machine. It's coming to Windows.</p>
       <div class="button-row hero-more">
         <a class="button secondary" href="#all-features">See all features</a>
       </div>
+      <ul class="facts" aria-label="At a glance">
+        <li>Windows</li>
+        <li>Coming soon</li>
+        <li>No ads, no account</li>
+        <li>Works without the phone app</li>
+      </ul>
     </section>
 
     <div class="feature-rows">
-      <FeatureRow shot={s.terminal} kind="desktop" eyebrow="Terminals" title="SSH and local shells, side by side">
-        <p>Open SSH sessions next to PowerShell, CMD and WSL. OmniShell lists your WSL distros and serial COM ports for you.</p>
-        <ul>
-          <li>Tabs, two-way split and grid layouts</li>
-          <li>Broadcast a command to several panes, and record a session as a .cast file</li>
-          <li>Live latency, load, RAM and disk for the session along the bottom</li>
-          <li>Snippets, macros and a command palette (Ctrl+K)</li>
-        </ul>
+      <FeatureRow shot={s.terminal} kind="desktop" eyebrow="Terminals" title="Type once, run it on every pane.">
+        <p>Tabs, splits and a grid, with broadcast for the times six servers need the same command. Your WSL distros and COM ports are already in the list. Load, RAM and latency for the session sit along the bottom.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.sftp} kind="desktop" eyebrow="Files" title="Files that follow your terminal">
-        <p>The SFTP browser sits beside the shell and changes folder when you <code>cd</code> in the terminal.</p>
-        <ul>
-          <li>Upload files or whole folders, download, edit, rename and delete</li>
-          <li>Runs over the same connection, jump hosts included</li>
-        </ul>
+      <FeatureRow shot={s.sftp} kind="desktop" eyebrow="Files" title="The file pane follows your cd.">
+        <p>Change folder in the terminal and the SFTP pane changes with it. Upload a whole folder at once. It all runs over the same connection, jump hosts included.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.monitor} kind="desktop" eyebrow="Fleet Monitor" title="Every machine at a glance">
-        <p>Health, CPU, memory, GPU, disk, network and latency for all your hosts on one screen, refreshed every few seconds.</p>
-        <ul>
-          <li>Filter by group or health, and switch to cards</li>
-          <li>Inspect a machine or open an SSH session from its row</li>
-          <li>Export the table as CSV</li>
-        </ul>
+      <FeatureRow shot={s.monitor} kind="desktop" eyebrow="Fleet Monitor" title="Every host's GPU on one screen.">
+        <p>Health, CPU, memory, GPU, disk, network and latency for each machine, refreshed every few seconds. Filter by health, open a session from any row, or export the table as CSV.</p>
       </FeatureRow>
     </div>
 
+    <section class="page-section prose" aria-labelledby="phone-heading">
+      <h2 id="phone-heading">If you use the phone app, you already know it.</h2>
+      <p>Quick actions, runbooks, "Show as cards" and "Set up key login for me" work the way they do in OmniShell Mobile, under the same names. Passwords go to Windows Credential Manager. Keys go to an encrypted key store that's tied to your Windows account.</p>
+      <p>Moving your hosts between the PC and the phone takes an encrypted file, or a QR code over Wi-Fi with a 4-digit check. Passwords and keys only go along if you tick the box.</p>
+    </section>
+
     <AllFeatures list={features.desktop} app="OmniShell Desktop" />
 
-    <section class="page-section" aria-labelledby="suite-heading">
-      <h2 id="suite-heading">Part of the suite</h2>
-      <div class="prose">
-        <p>OmniShell Desktop works on its own. If you also use <a href="/products/mobile/">OmniShell Mobile</a>, you'll be able to move your hosts between them with a file or over Wi-Fi, and keeping them in sync automatically is being built. Want to know when Desktop ships? <a href="/contact/">Contact us</a>.</p>
-      </div>
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Coming to Windows.</h2>
+      <p>Want an email when it ships? Write to <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>. Until then, <a href="/products/mobile/">OmniShell Mobile</a> is free on Google Play.</p>
     </section>
   </div>
 </Base>

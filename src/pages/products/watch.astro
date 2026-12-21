@@ -3,74 +3,53 @@ import Base from '../../layouts/Base.astro';
 import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import AllFeatures from '../../components/AllFeatures.astro';
-import { products } from '../../data/company';
+import { company, products } from '../../data/company';
 import { shots } from '../../data/screenshots';
 import { features } from '../../data/features';
 const p = products.watch;
 const s = shots.watch;
+// Voice rules: project files marketing/omnishell-voice-rules.md. Watch isn't released: say "coming", never "available".
 ---
-<Base title="OmniShell Watch for Wear OS" description="OmniShell Watch is a standalone SSH status app for Wear OS: its own encrypted hosts and key, live server stats, a tile and complications, over Wi-Fi or LTE. Coming soon.">
+<Base title="OmniShell Watch for Wear OS" description="OmniShell Watch, coming to Wear OS: CPU, memory, disk and GPU for each server on your wrist, a tile and complications, with its own SSH key over Wi-Fi or LTE. No phone needed.">
   <div class="container">
     <section class="product-hero">
       <StatusBadge status={p.status} />
-      <h1>Check your servers from your wrist. No phone needed.</h1>
-      <p class="lead">OmniShell Watch keeps its own encrypted hosts, passwords and SSH key, and connects straight from the watch over Wi-Fi or LTE. Your phone is optional.</p>
+      <h1>Server stats on your wrist. No phone needed.</h1>
+      <p class="lead">OmniShell Watch has its own SSH client, its own key and its own encrypted list of hosts. It connects over the watch's Wi-Fi or LTE. It's coming to Wear OS.</p>
+      <div class="button-row hero-more">
+        <a class="button secondary" href="#all-features">See all features</a>
+      </div>
       <ul class="facts" aria-label="At a glance">
         <li>Wear OS 3 and newer</li>
         <li>Coming soon</li>
         <li>Tested on a Galaxy Watch Ultra</li>
-        <li>No account, no ads, no analytics</li>
+        <li>No ads, no account</li>
       </ul>
-      <div class="button-row hero-more">
-        <a class="button secondary" href="#all-features">See all features</a>
-      </div>
     </section>
 
     <div class="feature-rows">
-      <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="Server health at a glance">
-        <p>Open a host to see CPU, memory and disk use, CPU cores and uptime, and GPU use on GPU servers. Tap Refresh for a new reading.</p>
-        <ul>
-          <li>Reading stats only runs a read-only command</li>
-          <li>The "OmniShell hosts" tile shows your hosts' latest stats</li>
-          <li>Sessions and GPU complications for your watch face</li>
-        </ul>
+      <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="CPU, memory, disk and GPU per host.">
+        <p>Open a host to read its load, memory, disk, cores, uptime and GPU use. Refresh runs one read-only command, so a glance never changes anything on the server.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.trustKey} kind="watch" eyebrow="Security" title="The same rules as on your phone">
-        <p>A new server shows its SHA256 fingerprint for you to check before the watch trusts it, and a changed host key blocks the connection.</p>
-        <ul>
-          <li>Passwords and keys are saved only when the watch has a screen lock</li>
-          <li>Encrypted with an Android Keystore key on the watch</li>
-          <li>The watch makes its own Ed25519 key, and can set up key login for you</li>
-        </ul>
+      <FeatureRow shot={s.hosts} kind="watch" eyebrow="Tile" title="Every host, one swipe from the watch face.">
+        <p>The "OmniShell hosts" tile shows the latest reading for each server. Sessions and GPU complications put the numbers on the watch face itself.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.import} kind="watch" eyebrow="Your hosts" title="Bring your hosts along">
-        <p>Add a host on the watch, or import an encrypted OmniShell pack from your phone or PC. You see what it will add before anything changes.</p>
-        <ul>
-          <li>One jump host per server for machines behind a bastion</li>
-          <li>Export your watch setup back to the phone; the watch's private key never leaves it</li>
-        </ul>
+      <FeatureRow shot={s.trustKey} kind="watch" eyebrow="Security" title="The watch makes its own key.">
+        <p>An Ed25519 key is created on the watch and never leaves it. "Set up key login for me" installs it on a server. New servers show their fingerprint for you to confirm, and nothing is saved until the watch has a screen lock.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.import} kind="watch" eyebrow="Your hosts" title="Bring your hosts over from the phone.">
+        <p>Add a host on the watch, or import an encrypted file from OmniShell Mobile or Desktop. You see what's coming in before anything is saved. Jump hosts work too, one hop per server.</p>
       </FeatureRow>
     </div>
 
     <AllFeatures list={features.watch} app="OmniShell Watch" />
 
-    <section class="page-section" aria-labelledby="together-heading">
-      <h2 id="together-heading">Better with your phone</h2>
-      <div class="next-list">
-        <div class="card">
-          <span class="tag">Built, not released yet</span>
-          <h3>Sync with your phone</h3>
-          <p>Turn on "Sync with phone automatically" (off by default) and OmniShell Mobile keeps the watch's hosts up to date. You pair once with a 6-digit code. Passwords and keys stay off unless you choose to sync them.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Planned</span>
-          <h3>Quick actions from the watch</h3>
-          <p>Run the reviewed quick actions you've set up on your phone, with a confirm on the watch.</p>
-        </div>
-      </div>
-      <p class="note">OmniShell Watch hasn't been released yet, so features and timing may change. Want to know when it ships? <a href="/contact/">Contact us</a>.</p>
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Coming to Wear OS.</h2>
+      <p>Want an email when it ships? Write to <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>. Until then, <a href="/products/mobile/">OmniShell Mobile</a> is free on Google Play.</p>
     </section>
   </div>
 </Base>

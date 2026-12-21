@@ -2,19 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { products } from '../../data/company';
-import { mobileShots, desktopShots, watchShots } from '../../data/screenshots';
 const items = [
-  { p: products.mobile, shot: mobileShots[0], blurb: 'A real SSH client for Android: terminal, SFTP, tunnels, jump hosts and readable server and GPU stats.' },
-  { p: products.desktop, shot: desktopShots[0], blurb: 'SSH beside your local shells, files that follow the terminal and a live Fleet Monitor, on Windows.' },
-  { p: products.watch, shot: watchShots[0], blurb: 'A standalone SSH status app for Wear OS, with its own encrypted hosts, a tile and complications.' },
+  { p: products.mobile, blurb: 'SSH, SFTP, tunnels and jump hosts, with nvidia-smi, top and df turned into readable cards.' },
+  { p: products.desktop, blurb: 'SSH tabs next to PowerShell and WSL, a file pane that follows your cd, and a Fleet Monitor.' },
+  { p: products.watch, blurb: 'Server stats on your wrist, with its own SSH key, a tile and complications. No phone needed.' },
 ];
 ---
-<Base title="The OmniShell suite" description="The OmniShell suite from HauseWare: OmniShell Mobile for Android, OmniShell Desktop for Windows and OmniShell Watch for Wear OS.">
+<Base title="The OmniShell apps" description="OmniShell from HauseWare: OmniShell Mobile for Android, free on Google Play, with OmniShell Desktop for Windows and OmniShell Watch for Wear OS coming soon.">
   <div class="container">
-    <h1>The OmniShell suite</h1>
-    <p class="lead prose">Three apps for the servers you look after. Each one works great alone, and they're better together.</p>
+    <h1>The OmniShell apps</h1>
+    <p class="lead prose">One app for Android today, with Windows and Wear OS next. Each one works on its own.</p>
     <div class="grid">
-      {items.map(({ p, shot, blurb }) => (
+      {items.map(({ p, blurb }) => (
         <div class="card">
           <StatusBadge status={p.status} />
           <h2 style="margin-top:0.75rem;font-size:1.25rem">{p.name}</h2>

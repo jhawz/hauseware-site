@@ -116,7 +116,7 @@ const mobile: FeatureList = {
     },
     {
       title: 'OmniShell Mobile 1.1',
-      tag: 'Next update, in final testing',
+      tag: 'In review at Google Play',
       items: [
         'Connects to Ed25519 servers on Android 16 and older',
         'Fill sudo password: one tap fills a sudo prompt from the saved login',

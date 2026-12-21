@@ -217,3 +217,19 @@ th { font-weight: 700; }
 .feature-group.unreleased { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { .all-features > summary::after { transition: none; } }
 .hero-more { margin-top: 1.25rem; }
+
+/* ---------- Home: call-to-action band, coming apps, FAQ ---------- */
+.cta-band { margin-block: 1rem 0; padding: 2.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); text-align: center; }
+.cta-band h2 { margin-top: 0; }
+.cta-band p { color: var(--fg-muted); margin: 0 auto 1.25rem; max-width: 40rem; }
+.cta-band .button-row { justify-content: center; }
+.coming-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 1.25rem; }
+.coming-card { display: block; min-width: 0; overflow-wrap: anywhere; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); color: var(--fg); text-decoration: none; }
+.coming-card:hover { border-color: var(--brand); color: var(--fg); }
+.coming-card img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 1rem; }
+.coming-card img.round { width: min(100%, 220px); margin-inline: auto; border-radius: 50%; border: 8px solid #1d232b; box-sizing: content-box; }
+.coming-card h3 { margin: 0.3rem 0 0.4rem; }
+.coming-card p { margin: 0; color: var(--fg-muted); }
+.faq { max-width: 46rem; }
+.faq h3 { font-size: 1.05rem; margin: 1.5rem 0 0.3rem; }
+.faq p { margin: 0; color: var(--fg-muted); }

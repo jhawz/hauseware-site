@@ -2,18 +2,18 @@
 import Base from '../layouts/Base.astro';
 import { company } from '../data/company';
 ---
-<Base title="About" description="HauseWare is an independent software developer making private, practical tools for people who run servers.">
+<Base title="About" description="HauseWare is one developer in Virginia making OmniShell, an SSH client for Android, with Windows and Wear OS versions on the way.">
   <div class="container prose">
     <h1>About {company.name}</h1>
-    <p class="lead">An independent software developer making practical tools for people who look after servers.</p>
-    <p>We started {company.name} to build the SSH app we wanted to use ourselves: one that respects your privacy, works well on a phone, and makes server output easy to read. Our OmniShell suite starts with OmniShell Mobile for Android, on Google Play now. OmniShell Desktop for Windows and OmniShell Watch for Wear OS are coming soon.</p>
-    <h2>What we believe</h2>
+    <p class="lead">{company.name} is one developer in Virginia, making OmniShell.</p>
+    <p>OmniShell is an SSH client for checking and fixing servers from a phone, GPU servers included. OmniShell Mobile is on Google Play now. OmniShell Desktop for Windows and OmniShell Watch for Wear OS are next.</p>
+    <h2>How the apps are built</h2>
     <ul>
-      <li><strong>Your data is yours.</strong> No accounts, ads or analytics. Credentials stay encrypted on your device.</li>
-      <li><strong>Clear over clever.</strong> Tools should explain what they're about to do, especially on production servers.</li>
-      <li><strong>Quality before speed.</strong> Releases go through automated checks and real-device testing.</li>
+      <li>No accounts, ads or analytics. Your hosts, passwords and keys stay on your devices.</li>
+      <li>Anything that changes a server shows you the exact command and the target first.</li>
+      <li>Every release goes through automated tests and gets tried on real phones before it ships.</li>
     </ul>
     <h2>Get in touch</h2>
-    <p>See our <a href="/contact/">contact page</a>.</p>
+    <p>Email <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>, or see the <a href="/contact/">contact page</a>.</p>
   </div>
 </Base>

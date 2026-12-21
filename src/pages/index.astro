@@ -1,118 +1,98 @@
 ---
 import Base from '../layouts/Base.astro';
-import StatusBadge from '../components/StatusBadge.astro';
-import Gallery from '../components/Gallery.astro';
+import FeatureRow from '../components/FeatureRow.astro';
 import { company, products } from '../data/company';
-import { mobileShots, desktopShots, watchShots } from '../data/screenshots';
+import { shots, mobileShots, desktopShots, watchShots } from '../data/screenshots';
 const { mobile, desktop, watch } = products;
+const s = shots.mobile;
+// Copy follows the shared voice rules (project files marketing/omnishell-voice-rules.md):
+// short concrete lines, one idea per section, nothing that isn't on Google Play today.
 ---
-<Base title={company.name} description="The OmniShell suite from HauseWare: SSH, SFTP and readable server stats on your phone, your PC and your watch. Each app works alone and better together.">
+<Base title={company.name} description="OmniShell is an SSH client for Android with readable GPU and server stats, jump hosts, tunnels and runbooks. Free on Google Play, no ads, no account. Windows and Wear OS apps are coming.">
   <section class="container suite-hero">
-    <p class="eyebrow">The OmniShell suite</p>
+    <p class="eyebrow">OmniShell by {company.name}</p>
     <h1>Your servers, on every screen you own.</h1>
-    <p class="lead">
-      OmniShell is a family of SSH and server tools for your phone, your PC and your watch.
-      Each app works great on its own, and they're better together. No accounts, no ads, no tracking.
-    </p>
+    <p class="lead">An SSH client for Android that turns <code>nvidia-smi</code>, <code>top</code> and <code>df</code> into cards you can read on a phone. Apps for Windows and Wear OS are coming.</p>
     <div class="button-row">
-      <a class="button" href={mobile.playUrl} rel="noopener">Get OmniShell Mobile on Google Play</a>
-      <a class="button secondary" href="#suite">Explore the suite</a>
+      <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
     </div>
-    <ul class="device-row" aria-label="Apps in the suite">
-      <li><a href="#mobile">Mobile · Android</a></li>
-      <li><a href="#desktop">Desktop · Windows</a></li>
-      <li><a href="#watch">Watch · Wear OS</a></li>
-    </ul>
+    <p class="meta">Free. No ads. No account. US only for now.</p>
     <div class:list={["hero-shots", { "has-desktop": desktopShots.length > 0 }]} aria-hidden="true">
       {desktopShots[0] && <img class="hero-desktop" src={desktopShots[0].src} alt="" width={desktopShots[0].width} height={desktopShots[0].height} />}
-      <img class="hero-phone" src={mobileShots[0].src} alt="" width={mobileShots[0].width} height={mobileShots[0].height} fetchpriority="high" />
+      <img class="hero-phone" src={mobileShots[1].src} alt="" width={mobileShots[1].width} height={mobileShots[1].height} fetchpriority="high" />
       <img class="hero-watch" src={watchShots[0].src} alt="" width={watchShots[0].width} height={watchShots[0].height} />
     </div>
   </section>
 
-  <div id="suite">
-    <section class="product-band" id="mobile" aria-labelledby="mobile-heading">
-      <div class="container">
-        <div class="band-head">
-          <div>
-            <StatusBadge status={mobile.status} />
-            <h2 id="mobile-heading">{mobile.name}</h2>
-            <p class="lead">A real SSH client for Android, with the server tools built in.</p>
-            <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
-            <p class="meta">{mobile.availability} <a href={mobile.path}>Learn more about {mobile.name}</a></p>
-          </div>
-          <ul>
-            <li>Terminal with a Ctrl, Esc, Tab and arrow key bar, sessions that keep running in the background</li>
-            <li><code>nvidia-smi</code>, <code>top</code>, <code>df</code>, <code>docker stats</code> and more as readable cards</li>
-            <li>Jump hosts, OpenSSH config import and one-tap "Set up key login for me"</li>
-            <li>SFTP files, local and remote port forwarding, Inspect-Act-Verify runbooks</li>
-            <li>A vault that unlocks with your fingerprint; no account, ads or analytics</li>
-          </ul>
-        </div>
-        <Gallery shots={mobileShots} kind="phone" label={`${mobile.name} screenshots`} limit={4} />
+  <div class="container">
+    <div class="feature-rows">
+      <FeatureRow shot={s.gpu} kind="phone" eyebrow="GPU servers" title="Every GPU on the box, on your phone.">
+        <p>Run <code>nvidia-smi</code> and get one card per GPU: utilization, VRAM, temperature and power. The raw output is one tap away.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.terminal} kind="phone" eyebrow="Terminal" title="The Ctrl key your phone forgot.">
+        <p>Ctrl, Esc, Tab and the arrow keys sit above the keyboard. Sessions keep running when you switch apps, and pasted text is shown to you before it's sent.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.hosts} kind="phone" eyebrow="Jump hosts" title="Reach the box behind the bastion.">
+        <p>Route through up to four jump hosts. Each hop gets its own login and its own fingerprint check. Already have a <code>~/.ssh/config</code>? Import it, jump routes included.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.keySetup} kind="phone" eyebrow="Key login" title="Type the password once.">
+        <p>"Set up key login for me" makes an Ed25519 key on the phone, adds it to <code>authorized_keys</code>, tests it and switches the host over.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.runbook} kind="phone" eyebrow="Runbooks" title="Check disk. Clear logs. Confirm it worked.">
+        <p>A runbook has Inspect, Act and Verify steps. Before anything changes, you see the server and every command it will run.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.tunnels} kind="phone" eyebrow="Tunnels" title="Open 8080 on the phone, reach 80 on the server.">
+        <p>Local and remote port forwarding, so a dashboard on a private network opens in your phone's browser.</p>
+      </FeatureRow>
+    </div>
+
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Free. No ads. No account.</h2>
+      <p>Your hosts and keys stay on the phone, in a vault that opens with your fingerprint.</p>
+      <div class="button-row">
+        <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
+        <a class="button secondary" href={mobile.path}>Everything in {mobile.name}</a>
       </div>
     </section>
 
-    <section class="product-band" id="desktop" aria-labelledby="desktop-heading">
-      <div class="container">
-        <div class="band-head">
-          <div>
-            <StatusBadge status={desktop.status} />
-            <h2 id="desktop-heading">{desktop.name}</h2>
-            <p class="lead">SSH terminals beside your local shells, sized for your PC.</p>
-            <p class="meta">{desktop.availability} <a href={desktop.path}>Learn more about {desktop.name}</a></p>
-          </div>
-          <ul>
-            <li>SSH next to PowerShell, CMD and WSL, in tabs, splits or a grid</li>
-            <li>An SFTP browser that follows the terminal's folder</li>
-            <li>Fleet Monitor: health, CPU, memory, GPU, disk and latency for every machine</li>
-            <li>Mobile's quick actions, login identities, look and encrypted backups</li>
-          </ul>
-        </div>
-        <Gallery shots={desktopShots} kind="desktop" label={`${desktop.name} screenshots`} />
+    <section class="page-section" aria-labelledby="coming-heading">
+      <h2 id="coming-heading">Coming to Windows and Wear OS.</h2>
+      <p class="meta">Same hosts, same vault rules. Each app works without the others.</p>
+      <div class="coming-grid">
+        <a class="coming-card" href={desktop.path}>
+          <img src={shots.desktop.monitor.src} alt="" width={shots.desktop.monitor.width} height={shots.desktop.monitor.height} loading="lazy" decoding="async" />
+          <span class="tag">Coming to {desktop.platform}</span>
+          <h3>{desktop.name}</h3>
+          <p>SSH tabs next to PowerShell and WSL, a file pane that follows your <code>cd</code>, and every host's CPU, GPU and disk on one screen.</p>
+        </a>
+        <a class="coming-card" href={watch.path}>
+          <img class="round" src={shots.watch.stats.src} alt="" width={shots.watch.stats.width} height={shots.watch.stats.height} loading="lazy" decoding="async" />
+          <span class="tag">Coming to {watch.platform}</span>
+          <h3>{watch.name}</h3>
+          <p>Load, memory and disk for each server on your wrist. The watch keeps its own key and connects over Wi-Fi or LTE, with no phone in between.</p>
+        </a>
       </div>
     </section>
 
-    <section class="product-band" id="watch" aria-labelledby="watch-heading">
-      <div class="container">
-        <div class="band-head">
-          <div>
-            <StatusBadge status={watch.status} />
-            <h2 id="watch-heading">{watch.name}</h2>
-            <p class="lead">Check your servers from your wrist. No phone needed.</p>
-            <p class="meta">{watch.availability} <a href={watch.path}>Learn more about {watch.name}</a></p>
-          </div>
-          <ul>
-            <li>Its own encrypted hosts and SSH key, over Wi-Fi or LTE</li>
-            <li>CPU, memory, disk and uptime per host, plus a tile and complications</li>
-            <li>Checks every new host key, just like the phone</li>
-            <li>Import your hosts from your phone or PC</li>
-          </ul>
-        </div>
-        <Gallery shots={watchShots} kind="watch" label={`${watch.name} screenshots`} />
-      </div>
+    <section class="page-section faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions</h2>
+      <h3>Is it really free?</h3>
+      <p>Yes. Everything in the current version is free, with no ads.</p>
+      <h3>Do I need an account?</h3>
+      <p>No. There's no HauseWare account and no cloud copy of your hosts or passwords. Backups are encrypted files that you keep.</p>
+      <h3>What servers does it work with?</h3>
+      <p>Anything that runs SSH: Linux, BSD and macOS machines, a Raspberry Pi, a VPS, Docker hosts and GPU servers. Stats cards need the matching command on the server, such as <code>nvidia-smi</code> for GPUs.</p>
+      <h3>Which phones?</h3>
+      <p>Android 8.0 and newer, phones and tablets. It's on Google Play in the US.</p>
+      <h3>Is there an iPhone version?</h3>
+      <p>Not yet.</p>
+      <h3>Who makes it?</h3>
+      <p>One developer at {company.name}. Questions and bug reports go to <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>.</p>
     </section>
   </div>
-
-  <section class="together container" aria-labelledby="together-heading">
-    <h2 id="together-heading">Great alone. Better together.</h2>
-    <p class="prose">You never need more than one OmniShell app. If you use several, you can link them, and linking is always optional. It goes device to device, never through a HauseWare server.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">Coming in Mobile 1.1</span>
-        <h3>Move your setup</h3>
-        <p>Send your hosts, logins and tunnels to another device as an encrypted file, or over Wi-Fi by scanning a code on your PC. Both screens show the same 4-digit code first.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Built, not released yet</span>
-        <h3>Keep them in sync</h3>
-        <p>Pair your phone with your PC or watch once, and your hosts stay up to date on the same network. Off until you turn it on.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Always</span>
-        <h3>Private by design</h3>
-        <p>No HauseWare account and no cloud copy of your credentials. Passwords and keys move only when you tick the box.</p>
-      </div>
-    </div>
-  </section>
 </Base>
