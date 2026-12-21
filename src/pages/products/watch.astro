@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import AllFeatures from '../../components/AllFeatures.astro';
 import { products } from '../../data/company';
 import { shots } from '../../data/screenshots';
+import { features } from '../../data/features';
 const p = products.watch;
 const s = shots.watch;
 ---
@@ -19,6 +21,9 @@ const s = shots.watch;
         <li>Tested on a Galaxy Watch Ultra</li>
         <li>No account, no ads, no analytics</li>
       </ul>
+      <div class="button-row hero-more">
+        <a class="button secondary" href="#all-features">See all features</a>
+      </div>
     </section>
 
     <div class="feature-rows">
@@ -48,6 +53,8 @@ const s = shots.watch;
         </ul>
       </FeatureRow>
     </div>
+
+    <AllFeatures list={features.watch} app="OmniShell Watch" />
 
     <section class="page-section" aria-labelledby="together-heading">
       <h2 id="together-heading">Better with your phone</h2>

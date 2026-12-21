@@ -1,0 +1,27 @@
+---
+// The full feature list behind one button, so the page itself stays short.
+// A native <details> element: works without JavaScript, keyboard and screen-reader friendly.
+import type { FeatureList } from '../data/features';
+interface Props { list: FeatureList; app: string }
+const { list, app } = Astro.props;
+const total = list.groups.reduce((n, g) => n + g.items.length, 0);
+const headingId = `all-features-${app.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+<section class="page-section all-features-section" id="all-features" aria-labelledby={headingId}>
+  <h2 id={headingId}>Every feature in {app}</h2>
+  <p class="note">The highlights are above. Open the list for all {total} features, grouped by area.</p>
+  <details class="all-features">
+    <summary><span class="when-closed">Show all {total} features</span><span class="when-open">Hide the feature list</span></summary>
+    {list.intro && <p class="all-features-intro">{list.intro}</p>}
+    <div class="feature-groups">
+      {list.groups.map((g) => (
+        <div class={g.tag ? 'card feature-group unreleased' : 'card feature-group'}>
+          {g.tag && <span class="tag">{g.tag}</span>}
+          <h3>{g.title}</h3>
+          <ul>{g.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    {list.footnote && <p class="note">{list.footnote}</p>}
+  </details>
+</section>

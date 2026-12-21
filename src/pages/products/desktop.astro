@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import FeatureRow from '../../components/FeatureRow.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import AllFeatures from '../../components/AllFeatures.astro';
 import { products } from '../../data/company';
 import { shots } from '../../data/screenshots';
+import { features } from '../../data/features';
 const p = products.desktop;
 const s = shots.desktop;
 ---
@@ -19,6 +21,9 @@ const s = shots.desktop;
         <li>No account, no ads, no analytics</li>
         <li>Works on its own, no phone needed</li>
       </ul>
+      <div class="button-row hero-more">
+        <a class="button secondary" href="#all-features">See all features</a>
+      </div>
     </section>
 
     <div class="feature-rows">
@@ -50,18 +55,7 @@ const s = shots.desktop;
       </FeatureRow>
     </div>
 
-    <section class="page-section" aria-labelledby="all-heading">
-      <h2 id="all-heading">Everything in OmniShell Desktop</h2>
-      <div class="spec-grid">
-        <div class="card"><h3>Connect</h3><ul><li>Jump hosts, several hops deep</li><li>Local, remote and SOCKS tunnels, with a browser launcher for SOCKS</li><li>Multi-factor prompts, SSH agent and certificates</li><li>X11 apps through WSLg</li></ul></div>
-        <div class="card"><h3>Keys and logins</h3><ul><li>Ed25519 keys and "Set up key login for me"</li><li>Login identities shared by many hosts</li><li>Secrets in Windows Credential Manager and an encrypted key store</li><li>Saved sudo passwords with a one-click Fill sudo password button</li></ul></div>
-        <div class="card"><h3>Act safely</h3><ul><li>The same 16 quick actions as OmniShell Mobile, plus your own</li><li>See the host and exact command before anything runs, then Verify</li><li>Launchers and workspaces for the setups you open every day</li><li>An audit log of what ran (never output or passwords)</li></ul></div>
-        <div class="card"><h3>Move and back up</h3><ul><li>One encrypted backup of hosts, keys, tunnels, snippets and settings</li><li>Move to or from OmniShell Mobile with a file, or over Wi-Fi with a QR code and a 4-digit check</li><li>Passwords and keys travel only if you tick the box</li></ul></div>
-        <div class="card"><h3>Looks like OmniShell</h3><ul><li>Graphite, Mobile's default look, with the same accent colours and soft glow</li><li>A dozen more original themes</li><li>The same menu names and settings as on the phone</li></ul></div>
-        <div class="card"><h3>For managed PCs</h3><ul><li>Admin policies can turn off saved passwords, key import or new items</li><li>Per-user data, with no HauseWare server involved</li></ul></div>
-      </div>
-      <p class="note">OmniShell Desktop hasn't been released yet, so features and timing may change.</p>
-    </section>
+    <AllFeatures list={features.desktop} app="OmniShell Desktop" />
 
     <section class="page-section" aria-labelledby="suite-heading">
       <h2 id="suite-heading">Part of the suite</h2>

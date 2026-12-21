@@ -36,6 +36,7 @@ Economical and correct: change the smallest thing, keep facts in one place, prov
 - App privacy changes: update `/legal/privacy/`, the OmniShell in-app text and the Google Sites policy together; note it in `docs/legal-review.md`.
 - New product release (Desktop, Wear OS, Pro on sale): update `company.ts` statuses, product page, refund/EULA wording, Play/Store links.
 - `security.txt` Expires is build-time + 1 year: redeploy at least yearly.
+- Full feature lists live in `src/data/features.ts` and show behind "Show all features" (`AllFeatures.astro`, a native `<details>`) on each app page. When an app ships an update, move its tagged group ("Next update", "Being built") into the untagged groups, and only then. Never list Pro, prices or limits there.
 
 ## Common failures
 - `valid-id` from html-validate on numbered headings is already relaxed; other html-validate errors are real.
