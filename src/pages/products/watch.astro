@@ -29,19 +29,23 @@ const s = shots.watch;
 
     <div class="feature-rows">
       <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="CPU, memory, disk and GPU per host.">
-        <p>Open a host to read its load, memory, disk, cores, uptime and GPU use. Refresh runs one read-only command, so a glance never changes anything on the server.</p>
+        <p>Open a host to read its load, memory, disk, cores and uptime, plus each GPU's use, temperature, memory and power. Refresh runs one read-only command, so a glance never changes anything on the server.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.hosts} kind="watch" eyebrow="Tile" title="Every host, one swipe from the watch face.">
-        <p>The "OmniShell hosts" tile shows the latest reading for each server. Sessions and GPU complications put the numbers on the watch face itself.</p>
+      <FeatureRow shot={s.tile} kind="watch" eyebrow="Tile" title="Every host, one swipe from the watch face.">
+        <p>The "OmniShell hosts" tile counts how many servers are OK and shows the latest reading for each. Tap Refresh to check them again.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.face} kind="watch" eyebrow="Complications" title="GPU load, right on the watch face.">
+        <p>Add the GPU or sessions complication to your watch face and the number is there every time you check the time.</p>
       </FeatureRow>
 
       <FeatureRow shot={s.trustKey} kind="watch" eyebrow="Security" title="The watch makes its own key.">
         <p>An Ed25519 key is created on the watch and never leaves it. "Set up key login for me" installs it on a server. New servers show their fingerprint for you to confirm, and passwords and keys are saved only when the watch has a screen lock.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.import} kind="watch" eyebrow="Your hosts" title="Bring your hosts over from the phone.">
-        <p>Add a host on the watch, or import an encrypted file from OmniShell Mobile or Desktop. You see what's coming in before anything is saved. Jump hosts work too, one hop per server.</p>
+      <FeatureRow shot={s.hosts} kind="watch" eyebrow="Your hosts" title="Bring your hosts over from the phone.">
+        <p>Add a host on the watch, or import an encrypted file from OmniShell Mobile or Desktop. You see what's coming in before anything is saved. Hosts behind a bastion work too, one jump per server.</p>
       </FeatureRow>
     </div>
 
