@@ -9,7 +9,7 @@ import { features } from '../../data/features';
 const p = products.mobile;
 const s = shots.mobile;
 // Voice rules: project files marketing/omnishell-voice-rules.md. Only what is on Google Play today
-// goes above "What's next".
+// goes above "What's next". 1.1 went live Dec 21, 2026 at a 50% rollout.
 ---
 <Base title="OmniShell Mobile for Android" description="OmniShell Mobile is an SSH client for Android. Readable cards for nvidia-smi, top and df, jump hosts, SFTP, tunnels, one-tap key login and runbooks. Free, no ads, no account.">
   <div class="container">
@@ -27,6 +27,12 @@ const s = shots.mobile;
         <li>Phones and tablets</li>
         <li>No ads, no account</li>
       </ul>
+    </section>
+
+    <section class="new-in prose" aria-labelledby="new-heading">
+      <h2 id="new-heading">New in 1.1.</h2>
+      <p>When sudo asks for your password, a "Fill sudo password" button types the one saved for that host. Your setup moves to another phone as an encrypted file. Servers with Ed25519 host keys now connect on Android 16 and older, and folders full of symlinks open much faster.</p>
+      <p class="note">1.1 is rolling out on Google Play. If your phone still shows 1.0, the update should arrive within a few days.</p>
     </section>
 
     <div class="feature-rows">
@@ -75,18 +81,8 @@ const s = shots.mobile;
       <h2 id="next-heading">What's next.</h2>
       <div class="next-list">
         <div class="card">
-          <span class="tag">In review at Google Play</span>
-          <h3>OmniShell Mobile 1.1</h3>
-          <ul>
-            <li>Fixes connecting to Ed25519 servers on Android 16 and older</li>
-            <li>A "Fill sudo password" button when sudo asks</li>
-            <li>Move your setup to another phone or PC</li>
-            <li>Faster folders full of symlinks</li>
-          </ul>
-        </div>
-        <div class="card">
           <span class="tag">Being built</span>
-          <h3>After that</h3>
+          <h3>Coming next</h3>
           <ul>
             <li>PuTTY .ppk and known_hosts import</li>
             <li>Keep-alive and auto-reconnect</li>

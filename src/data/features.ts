@@ -2,7 +2,7 @@
 // Claim rules: a group without `tag` is in the version people can install today.
 // Anything not released yet goes in a group with a tag that says so ("Coming in 1.1",
 // "Being built"). Never list Pro, prices or limits here.
-// Sources: Mobile = the live Play 1.0 listing and the v1.0 operator guide, 1.1 = docs/release-1.1.md;
+// Sources: Mobile = the Play 1.0 listing, the v1.0 operator guide and docs/release-1.1.md (1.1 live Dec 21, 50% rollout);
 // Desktop = CHANGELOG.md on develop; Watch = the OmniShellWatch README.
 
 export interface FeatureGroup {
@@ -21,7 +21,7 @@ export interface FeatureList {
 }
 
 const mobile: FeatureList = {
-  intro: 'Everything without a label is in OmniShell Mobile 1.0 on Google Play today.',
+  intro: 'Everything without a label is in OmniShell Mobile 1.1, rolling out on Google Play now.',
   footnote: "Labelled groups aren't on Google Play yet. Plans can change.",
   groups: [
     {
@@ -38,12 +38,14 @@ const mobile: FeatureList = {
         'Leave a session running and resume it from Active sessions',
         'Sessions and tunnels keep running in the background, with a notification that has Disconnect all',
         'Experimental X11 graphics for trusted servers that allow X11 forwarding',
+        'Fill sudo password: when sudo asks, one tap types the password saved for that host and account',
       ],
     },
     {
       title: 'Hosts and connections',
       items: [
         'Sign in with a password or an SSH private key',
+        'Connects to servers with Ed25519 host keys on every supported Android version',
         'Jump hosts, up to four hops, each with its own login and host-key check',
         'Import hosts and jump routes from an OpenSSH config file, with a review first',
         'Login identities: save a login once and use it on many hosts',
@@ -74,6 +76,7 @@ const mobile: FeatureList = {
       title: 'Files and tunnels',
       items: [
         'SFTP file manager: browse, view, edit text files, download, rename, delete and create folders',
+        'Links to folders open as folders, and folders full of links load in one round trip',
         'Edited files are checked before they replace the original, when the server supports it',
         'Local and remote port forwarding',
         'Address and port checks before a tunnel is saved',
@@ -107,25 +110,13 @@ const mobile: FeatureList = {
       title: 'Backup, look and help',
       items: [
         'Encrypted backup and restore with a password of at least 12 characters',
-        'Backups include hosts, keys, actions and runbooks',
+        'Backups include hosts, keys, tunnels, actions and runbooks',
+        'Move to another device: an encrypted file with a preview before import; passwords and keys only if you choose',
+        'Ready to move hosts to OmniShell Desktop over Wi-Fi by scanning its code, with a 4-digit check',
         '9 accent colours, with optional Glow and Pulse glow',
         'Layouts that stay readable at large font sizes',
         'Built-in help on every main screen, readable offline',
         'No HauseWare account, no ads, no analytics',
-      ],
-    },
-    {
-      title: 'OmniShell Mobile 1.1',
-      tag: 'In review at Google Play',
-      items: [
-        'Connects to Ed25519 servers on Android 16 and older',
-        'Fill sudo password: one tap fills a sudo prompt from the saved login',
-        'Move to another device as an encrypted file, passwords and keys only if you choose',
-        'Move over Wi-Fi to OmniShell Desktop by scanning its code, with a 4-digit check',
-        'Folder links open as folders, and big folders load faster',
-        'Backups include your tunnels',
-        'SSH config files with a byte-order mark import correctly',
-        'Optional link to OmniShell Watch',
       ],
     },
     {

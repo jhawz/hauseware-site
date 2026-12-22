@@ -233,3 +233,6 @@ th { font-weight: 700; }
 .faq { max-width: 46rem; }
 .faq h3 { font-size: 1.05rem; margin: 1.5rem 0 0.3rem; }
 .faq p { margin: 0; color: var(--fg-muted); }
+.new-in { margin: 0.5rem 0 1rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius); background: var(--bg-soft); }
+.new-in h2 { margin-top: 0; font-size: 1.3rem; }
+.new-in p { margin: 0.4rem 0 0; }
