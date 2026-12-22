@@ -116,7 +116,7 @@ const mobile: FeatureList = {
         '9 accent colours, with optional Glow and Pulse glow',
         'Layouts that stay readable at large font sizes',
         'Built-in help on every main screen, readable offline',
-        'No HauseWare account, no ads, no analytics',
+        'No ads, no HauseWare account, and nothing sent to HauseWare',
       ],
     },
     {
