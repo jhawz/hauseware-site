@@ -2,6 +2,7 @@
 layout: ../../layouts/LegalMd.astro
 title: Privacy Policy
 description: How HauseWare's website and the OmniShell app handle your information. No ads, no account, nothing sent to HauseWare.
+updated: '2026-12-22'
 ---
 import { company } from '../../data/company';
 
@@ -20,7 +21,7 @@ This policy explains how {company.name} ("we", "us") handles information in this
 
 ### Data stored on your device
 
-OmniShell stores your hosts, identities, runbooks and settings on your device. Passwords and private keys are encrypted with a key held in the Android Keystore. Some other information, such as host details and run history metadata, is not all encrypted. Android's automatic cloud backup is turned off for OmniShell.
+OmniShell stores your hosts, identities, runbooks and settings on your device. Passwords and private keys are encrypted with a key held in the Android Keystore. Some other information, such as host details and run history metadata, is not all encrypted. Android's automatic cloud backup is turned off for OmniShell. If you add the hosts widget or app-icon shortcuts, the names of those hosts show on your home screen.
 
 ### Connections and commands
 
@@ -30,7 +31,7 @@ When you use "Set up key login for me", OmniShell generates a key pair on your p
 
 ### Optional connection map
 
-Route probes run only when you ask for them. If you also give separate consent, OmniShell sends the public IP addresses of routers along the route, and the IP address of the SSH server, to the third-party service ipwho.is to show approximate locations. You can use OmniShell without this feature.
+Route tools are manual: OmniShell never probes on its own. When you tap the route button, it sends local ICMP probes to find routers between your phone and the first SSH server. Results stay in memory and are cleared when you close the panel or lock the app. If you tap Trace from this server, OmniShell runs tracepath or traceroute once on your own server over the open SSH connection; nothing is installed or changed. Places on the map are found in a country database inside the app (IP Geolocation by [DB-IP](https://db-ip.com), licensed CC BY 4.0), so no address is sent to a location service or any other third party. You can hide route tools in Settings > Connection.
 
 ### Unlocking and passwords
 
@@ -39,6 +40,18 @@ Android handles your device PIN and biometrics; OmniShell never sees your finger
 ### Backups and exports
 
 Backups you create are encrypted with a password you choose (at least 12 characters). We never receive it and cannot recover a backup if you lose it. Run history exports are plain-text summaries that leave out hosts, commands, output and credentials.
+
+### Your other devices
+
+You can move or sync your setup between this phone, OmniShell Desktop on your PC and the OmniShell watch app. Phone and PC pair only on your local network: you scan the code OmniShell Desktop shows or paste its pairing link, and both devices show the same 4-digit code before anything moves. The connection is encrypted with keys made for that pairing, and later syncs with a remembered PC go directly between the two devices on your local network. Nothing passes through {company.name} or a cloud service. Saved passwords and keys are included only if you turn that on, and a key set to Keep on this phone only never leaves it.
+
+Code scanning uses Google's code scanner in Google Play services: the image is processed on your phone, OmniShell receives only the scanned text and needs no camera permission, and Google may collect device information and diagnostics for that feature under its own policies.
+
+The watch app talks to this phone through Google Play services, which encrypts that traffic between your devices and may route it through Google's servers when Bluetooth is not available. Automatic watch sync adds its own encryption with a key the two devices agree on when you confirm the pairing code.
+
+### Google Play services and ratings
+
+Android, Google Play and Google Play services (the code scanner, the watch link and the rating prompt) may process technical data under [Google's privacy policy](https://policies.google.com/privacy). After a few longer sessions OmniShell may show Google Play's rating prompt; your rating goes to Google Play, and OmniShell is not told whether or what you rated.
 
 ### Purchases
 

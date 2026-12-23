@@ -2,7 +2,7 @@
 // Claim rules: a group without `tag` is in the version people can install today.
 // Anything not released yet goes in a group with a tag that says so ("Coming in 1.1",
 // "Being built"). Never list Pro, prices or limits here.
-// Sources: Mobile = the Play 1.0 listing, the v1.0 operator guide and docs/release-1.1.md (1.1 live Dec 21, 50% rollout);
+// Sources: Mobile = the Play 1.0 listing, the v1.0 operator guide, docs/release-1.1.md and the 1.2 Play notes (code 28);
 // Desktop = CHANGELOG.md on develop; Watch = the OmniShellWatch README.
 
 export interface FeatureGroup {
@@ -21,8 +21,7 @@ export interface FeatureList {
 }
 
 const mobile: FeatureList = {
-  intro: 'Everything without a label is in OmniShell Mobile 1.1, rolling out on Google Play now.',
-  footnote: "Labelled groups aren't on Google Play yet. Plans can change.",
+  intro: 'Everything here is in OmniShell Mobile 1.2 on Google Play.',
   groups: [
     {
       title: 'Terminal',
@@ -30,9 +29,11 @@ const mobile: FeatureList = {
         'Full SSH terminal with UTF-8 text, 256 colours and true colour',
         'Key bar with Ctrl, Esc, Tab, arrow keys and paste',
         'Pinch to change the text size; long-press and drag to select and copy',
+        'Your own key row and macros, plus hardware keyboard shortcuts: Ctrl+Shift+C copies and Alt works as Meta',
         'Search the terminal output',
         'Paste review shows exactly what will be sent and warns about line breaks (Ctrl+Shift+V on a hardware keyboard)',
-        'Attach to an existing tmux session from Terminal tools',
+        'Attach to an existing tmux session from Terminal tools, or set a host to start in tmux and re-attach after a drop',
+        'Keep-alive and automatic reconnect after a dropped connection; what you typed is never sent again',
         'Terminal colour schemes',
         'Per host: start folder, startup command (sent only after you review it), text size and 100 to 10,000 lines of scrollback',
         'Leave a session running and resume it from Active sessions',
@@ -52,7 +53,8 @@ const mobile: FeatureList = {
         'Groups, favorites, environment labels and search',
         'Test connection before you save a host',
         'Separate test and connection timeouts, from 5 to 120 seconds',
-        'Optional route check that lists your jump hosts and network hops; map locations only if you turn them on',
+        'Route map of your jump hosts and network hops, traced from the phone or from the server; countries come from a database inside the app, with no outside lookup',
+        'Home screen widget and app shortcuts for your hosts; opening one still needs the vault unlocked',
         'Works on your home or office network (Android 17 asks once for local network access)',
         'Basic mode for a focused terminal, Advanced mode for the full toolkit, sharing the same hosts and sessions',
       ],
@@ -66,6 +68,8 @@ const mobile: FeatureList = {
         'Create an Ed25519 key on the phone and copy its public key',
         '"Set up key login for me" installs the key on the server and switches the host to it',
         'Import OpenSSH Ed25519 private keys, passphrase-protected ones included, without storage permission',
+        'Import PuTTY keys (.ppk versions 2 and 3) and known_hosts files, with a review first',
+        'Mark a key Keep on this phone only, so it never leaves the phone',
         'Keys & credentials: named keys shared by several hosts',
         'Unknown servers show their SHA-256 fingerprint: Trust and save, Trust once or Reject',
         'A changed host key blocks the connection',
@@ -75,7 +79,8 @@ const mobile: FeatureList = {
     {
       title: 'Files and tunnels',
       items: [
-        'SFTP file manager: browse, view, edit text files, download, rename, delete and create folders',
+        'SFTP file manager: browse, view, edit text files, upload from your phone, download, rename and create folders',
+        'Select several files and delete them at once',
         'Links to folders open as folders, and folders full of links load in one round trip',
         'Edited files are checked before they replace the original, when the server supports it',
         'Local and remote port forwarding',
@@ -112,23 +117,11 @@ const mobile: FeatureList = {
         'Encrypted backup and restore with a password of at least 12 characters',
         'Backups include hosts, keys, tunnels, actions and runbooks',
         'Move to another device: an encrypted file with a preview before import; passwords and keys only if you choose',
-        'Ready to move hosts to OmniShell Desktop over Wi-Fi by scanning its code, with a 4-digit check',
+        'Ready to sync hosts, logins and settings with OmniShell Desktop over Wi-Fi and with the OmniShell watch app, after you compare a pairing code (both apps are coming soon)',
         '9 accent colours, with optional Glow and Pulse glow',
         'Layouts that stay readable at large font sizes',
         'Built-in help on every main screen, readable offline',
         'No ads, no HauseWare account, and nothing sent to HauseWare',
-      ],
-    },
-    {
-      title: 'Later updates',
-      tag: 'Being built',
-      items: [
-        'Import PuTTY keys (.ppk) and known_hosts files',
-        'Home screen widget and app shortcuts',
-        'Keep-alive and automatic reconnect',
-        'Upload files from your phone',
-        'Your own key row, macros and hardware keyboard shortcuts',
-        'Keep hosts in sync with OmniShell Desktop and OmniShell Watch',
       ],
     },
   ],
@@ -214,7 +207,7 @@ const desktop: FeatureList = {
         'Restore shows what it will add before anything changes',
         'Move to or from OmniShell Mobile with a file, or over Wi-Fi with a QR code and a 4-digit check',
         'Passwords and keys travel only if you tick the box',
-        'Sync with OmniShell Mobile over your own network, paired once with a 6-digit code (needs a later Mobile update)',
+        'Sync with OmniShell Mobile over your own network, paired once with a 6-digit code (needs OmniShell Mobile 1.2)',
       ],
     },
     {
@@ -272,7 +265,7 @@ const watch: FeatureList = {
         'Import an encrypted OmniShell pack from your phone or PC, with a preview first',
         'Export your watch setup to the phone with a one-time code; passwords and keys only if you choose',
         "The watch's own private key never leaves it",
-        'Sync with your phone automatically, off by default, paired once with a 6-digit code (needs a later OmniShell Mobile update)',
+        'Sync with your phone automatically, off by default, paired once with a 6-digit code (needs OmniShell Mobile 1.2)',
       ],
     },
     {
