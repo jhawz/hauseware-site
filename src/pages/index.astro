@@ -11,7 +11,7 @@ const s = shots.mobile;
 <Base title={company.name} description="OmniShell is an SSH client for Android with readable GPU and server stats, jump hosts, tunnels and runbooks. Free on Google Play, no ads, no account. Windows and Wear OS apps are coming.">
   <section class="container suite-hero">
     <p class="eyebrow">OmniShell by {company.name}</p>
-    <h1>Your servers, on every screen you own.</h1>
+    <h1>Your servers, on <span class="grad">every screen you own.</span></h1>
     <p class="lead">An SSH client for Android that turns <code>nvidia-smi</code>, <code>top</code> and <code>df</code> into cards you can read on a phone. Apps for Windows and Wear OS are coming.</p>
     <div class="button-row">
       <a class="button" href={mobile.playUrl} rel="noopener">Get it on Google Play</a>
@@ -22,9 +22,17 @@ const s = shots.mobile;
       <img class="hero-phone" src={mobileShots[1].src} alt="" width={mobileShots[1].width} height={mobileShots[1].height} fetchpriority="high" />
       <img class="hero-watch" src={watchShots[0].src} alt="" width={watchShots[0].width} height={watchShots[0].height} />
     </div>
+    <div class="ticker" aria-hidden="true"><ul><li>nvidia-smi</li><li>df -h</li><li>top</li><li>docker stats</li><li>systemctl --failed</li><li>free -m</li><li>ss -tlnp</li><li>journalctl -p err</li><li>sensors</li><li>uptime</li><li>nvidia-smi</li><li>df -h</li><li>top</li><li>docker stats</li><li>systemctl --failed</li><li>free -m</li><li>ss -tlnp</li><li>journalctl -p err</li><li>sensors</li><li>uptime</li></ul></div>
   </section>
 
   <div class="container">
+    <ul class="stat-strip" aria-label="OmniShell Mobile in numbers">
+      <li><strong>10</strong><span>commands shown as readable cards</span></li>
+      <li><strong>4</strong><span>jump hosts deep, each with its own login</span></li>
+      <li><strong>16</strong><span>quick actions you review before they run</span></li>
+      <li><strong>0</strong><span>ads, accounts or sign-ups</span></li>
+    </ul>
+
     <div class="feature-rows">
       <FeatureRow shot={s.gpu} kind="phone" eyebrow="GPU servers" title="Every GPU on the box, on your phone.">
         <p>Run <code>nvidia-smi</code> and get one card per GPU: utilization, VRAM, temperature and power. The raw output is one tap away.</p>
