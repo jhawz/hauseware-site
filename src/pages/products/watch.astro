@@ -28,24 +28,28 @@ const s = shots.watch;
     </section>
 
     <div class="feature-rows">
-      <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="CPU, memory, disk and GPU per host.">
-        <p>Open a host to read its load, memory, disk, cores and uptime, plus each GPU's use, temperature, memory and power. Refresh runs one read-only command, so a glance never changes anything on the server.</p>
+      <FeatureRow shot={s.stats} kind="watch" eyebrow="Stats" title="87% across 8 GPUs, in one look.">
+        <p>Open a host and the ring shows GPU load across every card, with CPU, memory, temperature and uptime under it. Scroll for disk and core counts. Refresh runs one read-only command, so a glance never changes anything on the server.</p>
+      </FeatureRow>
+
+      <FeatureRow shot={s.hosts} kind="watch" eyebrow="Your hosts" title="Green, amber, red.">
+        <p>Each host gets a colour: green when it's fine, amber when something needs a look, like a disk at 91%, red when the watch can't reach it. The line at the bottom adds them up. Hosts behind a bastion work too, one jump per server.</p>
       </FeatureRow>
 
       <FeatureRow shot={s.tile} kind="watch" eyebrow="Tile" title="Every host, one swipe from the watch face.">
-        <p>The "OmniShell hosts" tile counts how many servers are OK and shows the latest reading for each. Tap Refresh to check them again.</p>
+        <p>The "OmniShell hosts" tile shows how many servers are up and the latest reading for each. Tap Refresh to check them again. GPU and sessions complications put a number on the watch face itself.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.face} kind="watch" eyebrow="Complications" title="GPU load, right on the watch face.">
-        <p>Add the GPU or sessions complication to your watch face and the number is there every time you check the time.</p>
+      <FeatureRow shot={s.cantReach} kind="watch" eyebrow="When it fails" title="It tells you why.">
+        <p>A server that doesn't answer gets a plain reason: how long the watch waited and what to check. Retry is one tap. If no login is saved for that host, it says so.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.trustKey} kind="watch" eyebrow="Security" title="The watch makes its own key.">
-        <p>An Ed25519 key is created on the watch and never leaves it. "Set up key login for me" installs it on a server. New servers show their fingerprint for you to confirm, and passwords and keys are saved only when the watch has a screen lock.</p>
+      <FeatureRow shot={s.newKey} kind="watch" eyebrow="Security" title="Check the fingerprint before you trust it.">
+        <p>A server the watch hasn't seen shows its key type and SHA256 fingerprint first. A changed key blocks the connection. The watch makes its own Ed25519 key that never leaves it, and saves passwords and keys only when it has a screen lock.</p>
       </FeatureRow>
 
-      <FeatureRow shot={s.hosts} kind="watch" eyebrow="Your hosts" title="Bring your hosts over from the phone.">
-        <p>Add a host on the watch, or import an encrypted file from OmniShell Mobile or Desktop. You see what's coming in before anything is saved. Hosts behind a bastion work too, one jump per server.</p>
+      <FeatureRow shot={s.themes} kind="watch" eyebrow="Themes" title="Graphite, Grid Cyan, Phosphor Rain.">
+        <p>Pick one of 13 colour themes for the watch, each on a black background. Graphite is the default.</p>
       </FeatureRow>
     </div>
 

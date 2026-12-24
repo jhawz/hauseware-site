@@ -251,6 +251,8 @@ const watch: FeatureList = {
         'One jump host per server, for machines behind a bastion',
         'Connects straight from the watch over Wi-Fi or LTE, no phone needed',
         'Shows how each host signs in',
+        'Hosts marked green, amber or red, with a count of how many are up',
+        'When a host can\'t be reached, a plain reason and a Retry button',
       ],
     },
     {
@@ -274,12 +276,13 @@ const watch: FeatureList = {
       ],
     },
     {
+      title: 'Look',
+      items: ['13 colour themes with black backgrounds, Graphite by default'],
+    },
+    {
       title: 'Coming later',
       tag: 'Being built',
-      items: [
-        'Changes made on the watch sync back to the phone',
-        'Colour themes and accents to match the phone',
-      ],
+      items: ['Changes made on the watch sync back to the phone'],
     },
     {
       title: 'Quick actions from the watch',
